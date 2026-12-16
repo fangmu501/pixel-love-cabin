@@ -6,6 +6,7 @@
      ========================================================= */
 
   const STORAGE_KEY = "girl-pixel-cabin-state-v1";
+  const SEED_VERSION_KEY = "girl-pixel-cabin-seed-version";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -254,15 +255,89 @@
 
   let seedBoot = false;
 
+  function hashText(value) {
+    let hash = 2166136261;
+    for (let index = 0; index < value.length; index += 1) {
+      hash ^= value.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(36);
+  }
+
+  function stableStringify(value) {
+    if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+    if (value && typeof value === "object") {
+      return `{${Object.keys(value).sort().map((key) => (
+        `${JSON.stringify(key)}:${stableStringify(value[key])}`
+      )).join(",")}}`;
+    }
+    return JSON.stringify(value);
+  }
+
+  function getSeedVersion() {
+    if (!window.CABIN_SEED_STATE || typeof window.CABIN_SEED_STATE !== "object") return "";
+    try {
+      const media = window.CABIN_SEED_MEDIA && typeof window.CABIN_SEED_MEDIA === "object"
+        ? window.CABIN_SEED_MEDIA
+        : {};
+      const mediaMeta = Object.keys(media).sort().map((key) => (
+        `${key}:${media[key]?.name || ""}:${media[key]?.size || 0}:${media[key]?.type || ""}`
+      )).join("|");
+      return hashText(`${JSON.stringify(window.CABIN_SEED_STATE)}|${mediaMeta}`);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function hasVisitorPersonalContent(source, builtin) {
+    const normalized = normalizeState(source, builtin);
+    const content = (stateValue) => stableStringify({
+      names: stateValue.names,
+      memories: stateValue.memories,
+      wishes: stateValue.wishes,
+      loveBook: stateValue.loveBook,
+      wallPhotos: stateValue.wallPhotos
+    });
+    return content(normalized) !== content(builtin);
+  }
+
   function loadState() {
     const base = makeDefaultState();
+    const seedVersion = getSeedVersion();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        seedBoot = Boolean(window.CABIN_SEED_STATE);
+        seedBoot = Boolean(seedVersion);
+        if (seedVersion) {
+          try {
+            localStorage.setItem(SEED_VERSION_KEY, seedVersion);
+          } catch (error) {
+            // 浏览器禁用本地存储时，本次会话仍可直接使用分享默认内容。
+          }
+        }
         return base;
       }
       const parsed = JSON.parse(raw);
+      const storedSeedVersion = localStorage.getItem(SEED_VERSION_KEY) || "";
+      if (seedVersion && storedSeedVersion !== seedVersion) {
+        const builtin = makeBuiltinState();
+        if (!hasVisitorPersonalContent(parsed, builtin)) {
+          const seeded = normalizeState(JSON.parse(JSON.stringify(window.CABIN_SEED_STATE)), builtin);
+          seedBoot = true;
+          try {
+            localStorage.setItem(SEED_VERSION_KEY, seedVersion);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+          } catch (error) {
+            // 存储空间不足时仍让当前页面展示固定内容。
+          }
+          return seeded;
+        }
+        try {
+          localStorage.setItem(SEED_VERSION_KEY, seedVersion);
+        } catch (error) {
+          // 忽略版本标记写入失败，保留访客的个性化内容。
+        }
+      }
       return normalizeState(parsed, base);
     } catch (error) {
       return base;
