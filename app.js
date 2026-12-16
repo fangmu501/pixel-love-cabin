@@ -974,12 +974,8 @@
      ========================================================= */
 
   function getTogetherDays() {
-    const start = new Date(`${state.anniversary}T00:00:00`);
-    if (Number.isNaN(start.getTime())) return 1;
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const firstDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-    return Math.max(1, Math.floor((today - firstDay) / 86400000) + 1);
+    // 喜欢天数固定展示，不随系统日期或纪念日设置变化。
+    return 1097;
   }
 
   function updateIdentity() {
