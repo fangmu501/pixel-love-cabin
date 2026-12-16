@@ -1534,7 +1534,18 @@ body.cinema-on .cinema-controls {
 .speech-bubble.at-hamster::after { right: auto; left: 50%; margin-left: -6px; }
 .speech-bubble.at-dino { top: 48%; left: 44%; }
 .speech-bubble.at-bed { top: 47%; left: 39%; }
-.speech-bubble.at-lamp { top: 13%; left: 56%; }
+.speech-bubble.at-lamp { top: 30.5%; left: 54.5%; }
+.speech-bubble.at-lamp::after {
+  top: -8px;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  margin-left: -6px;
+  border-top: 3px solid var(--line);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 3px solid var(--line);
+}
 .speech-bubble.at-record { top: 34%; left: 65%; }
 .speech-bubble.at-table { top: 43%; left: 51%; }
 .speech-bubble.at-window { top: 42%; left: 22%; }
@@ -5116,6 +5127,15 @@ body.is-playing .eq-bars { display: flex; }
   .speech-bubble.at-table {
     top: 35%;
     left: 51%;
+  }
+
+  .speech-bubble.at-lamp {
+    top: 31.6%;
+    left: 49%;
+    max-width: 38%;
+    padding: 2px 4px;
+    font-size: 8.5px;
+    line-height: 1.15;
   }
 
   .hamster.is-spinning {
