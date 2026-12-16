@@ -412,7 +412,8 @@
       if (!record?.blob) return;
       musicAutoResume = true;
       setMusicTrack(record.blob, record.name);
-      setMusicStatus(`${musicName} · 轻触页面任意处播放`);
+      // 进入流星页立即尝试自动播放；若浏览器拦截，首次点击或按键会无缝接上。
+      attemptMusicPlay();
       armMusicAutoStart();
     } catch (error) {
       setMusicStatus("读取不到已保存的配乐，可以重新选择一首", true);
