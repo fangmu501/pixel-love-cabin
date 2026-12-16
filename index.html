@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#6f4b91">
+  <meta name="description" content="送给女朋友的像素风等距 3D 小屋：切换天气、听唱片、看电影、喂仓鼠、收藏回忆和实现愿望。">
+  <title>给你的像素小屋</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-mood="sunset" data-film="1">
+  <div class="page-atmosphere" aria-hidden="true">
+    <span class="sky-grid"></span>
+    <span class="sky-orb sky-orb-one"></span>
+    <span class="sky-orb sky-orb-two"></span>
+    <span class="pixel-sparkles"></span>
+  </div>
+
+  <!-- 入场页：送给女朋友的像素小屋 -->
+  <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+    <div class="welcome-sky" aria-hidden="true">
+      <span class="pixel-cloud cloud-a"></span>
+      <span class="pixel-cloud cloud-b"></span>
+      <span class="pixel-cloud cloud-c"></span>
+      <span class="pixel-star star-a"></span>
+      <span class="pixel-star star-b"></span>
+      <span class="pixel-star star-c"></span>
+      <span class="pixel-star star-d"></span>
+    </div>
+
+    <div class="welcome-inner">
+      <div class="welcome-copy">
+        <div class="welcome-brand">
+          <span class="pixel-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M5 21 24 5l19 16v21H5Z" fill="#ff8ca5"/>
+              <path d="M11 21v18h26V21L24 11Z" fill="#fff2da"/>
+              <path d="M19 39V28h10v11Z" fill="#7c6ac7"/>
+              <path d="M22 22h4v4h4v4h-4v4h-4v-4h-4v-4h4Z" fill="#ff6f91"/>
+              <path d="M5 21 24 5l19 16-4 4-15-12L9 25Z" fill="#ffd166"/>
+            </svg>
+          </span>
+          <span>
+            <strong>FOR YOU · 给女朋友的小屋</strong>
+            <small>A PIXEL WORLD MADE WITH LOVE</small>
+          </span>
+        </div>
+
+        <p class="eyebrow">P1 PLAYER ONLY · 仅你可见</p>
+        <h1 id="welcomeTitle">把一间<br><em>像素小屋</em><br>送给你</h1>
+        <p class="welcome-lead">外面的世界很大，这里只装得下你的喜欢。唱片会转，吊灯会亮，我们会等你回家。</p>
+
+        <form class="welcome-form" id="welcomeForm" autocomplete="off">
+          <label class="name-field">
+            <span>她的昵称</span>
+            <input id="setupGirl" name="her" type="text" maxlength="8" value="宝宝" placeholder="输入她的昵称" aria-label="她的昵称">
+          </label>
+          <label class="name-field">
+            <span>你的署名</span>
+            <input id="setupBoy" name="from" type="text" maxlength="8" value="你的男孩" placeholder="输入你的署名" aria-label="你的署名">
+          </label>
+          <button class="enter-btn" id="enterBtn" type="submit">
+            <span>收下这间小屋</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6h8v12h-8M12 6v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+          </button>
+        </form>
+
+        <div class="welcome-features" aria-label="小屋特色">
+          <span><i class="feature-pixel pixel-pink"></i>等距 3D 小屋</span>
+          <span><i class="feature-pixel pixel-mint"></i>白色仓鼠嘬嘬在线</span>
+          <span><i class="feature-pixel pixel-gold"></i>四种天气时段</span>
+        </div>
+      </div>
+
+      <div class="welcome-art" aria-hidden="true">
+        <div class="welcome-art-frame">
+          <!-- 封面右侧：大号像素爱心 -->
+          <svg class="welcome-heart-art" viewBox="0 0 560 560" role="presentation">
+            <defs>
+              <linearGradient id="welcomeHeartBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1b2454"/>
+                <stop offset=".52" stop-color="#573b80"/>
+                <stop offset="1" stop-color="#b75f8e"/>
+              </linearGradient>
+              <linearGradient id="welcomeHeartFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffb5ca"/>
+                <stop offset=".52" stop-color="#f57098"/>
+                <stop offset="1" stop-color="#db3d6c"/>
+              </linearGradient>
+              <radialGradient id="welcomeHeartGlow">
+                <stop offset="0" stop-color="#ff8eaf" stop-opacity=".58"/>
+                <stop offset=".58" stop-color="#ff809f" stop-opacity=".19"/>
+                <stop offset="1" stop-color="#ff809f" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="welcomeHeartClip">
+                <polygon points="147,145 261,145 261,183 299,183 299,145 413,145 413,183 451,183 451,297 413,297 413,335 375,335 375,373 337,373 337,411 223,411 223,373 185,373 185,335 147,335 147,297 109,297 109,183 147,183"/>
+              </clipPath>
+            </defs>
+            <rect width="560" height="560" fill="url(#welcomeHeartBg)"/>
+            <g fill="#fff0b8">
+              <rect x="72" y="86" width="8" height="8"/><rect x="124" y="54" width="5" height="5"/>
+              <rect x="444" y="70" width="7" height="7"/><rect x="486" y="144" width="5" height="5"/>
+              <rect x="52" y="304" width="6" height="6"/><rect x="486" y="302" width="7" height="7"/>
+              <rect x="92" y="464" width="5" height="5"/><rect x="456" y="470" width="7" height="7"/>
+            </g>
+            <g fill="#fbd6e5" opacity=".55">
+              <rect x="58" y="154" width="38" height="8"/><rect x="68" y="162" width="18" height="7"/>
+              <rect x="454" y="218" width="40" height="8"/><rect x="466" y="226" width="18" height="7"/>
+            </g>
+            <g opacity=".14" fill="#fff7e8">
+              <rect x="32" y="30" width="12" height="12"/><rect x="60" y="30" width="12" height="12"/><rect x="32" y="58" width="12" height="12"/>
+              <rect x="488" y="30" width="12" height="12"/><rect x="516" y="58" width="12" height="12"/><rect x="488" y="86" width="12" height="12"/>
+              <rect x="488" y="442" width="12" height="12"/><rect x="488" y="470" width="12" height="12"/><rect x="488" y="498" width="12" height="12"/>
+              <rect x="32" y="442" width="12" height="12"/><rect x="60" y="470" width="12" height="12"/><rect x="32" y="498" width="12" height="12"/>
+            </g>
+            <circle class="welcome-heart-glow-circle" cx="280" cy="279" r="228" fill="url(#welcomeHeartGlow)"/>
+            <g class="welcome-big-heart">
+              <polygon points="147,145 261,145 261,183 299,183 299,145 413,145 413,183 451,183 451,297 413,297 413,335 375,335 375,373 337,373 337,411 223,411 223,373 185,373 185,335 147,335 147,297 109,297 109,183 147,183" fill="url(#welcomeHeartFill)" stroke="#26305a" stroke-width="12" stroke-linejoin="miter"/>
+              <g clip-path="url(#welcomeHeartClip)">
+                <rect x="100" y="183" width="360" height="38" fill="#ffd0dd" opacity=".25"/>
+                <rect x="100" y="335" width="360" height="76" fill="#bd2f5d" opacity=".22"/>
+                <rect x="148" y="187" width="34" height="34" fill="#ffe8ef" opacity=".88"/>
+                <rect x="182" y="187" width="18" height="18" fill="#ffe8ef" opacity=".5"/>
+                <rect x="337" y="188" width="24" height="24" fill="#ffd9e3" opacity=".62"/>
+                <rect x="142" y="297" width="22" height="22" fill="#ffd2de" opacity=".38"/>
+                <rect x="375" y="335" width="18" height="18" fill="#c5325f" opacity=".34"/>
+              </g>
+            </g>
+            <g class="welcome-heart-satellite heart-sat-left" fill="#ffd166">
+              <rect x="78" y="102" width="7" height="7"/><rect x="99" y="102" width="7" height="7"/>
+              <rect x="71" y="109" width="42" height="8"/><rect x="78" y="117" width="28" height="7"/><rect x="85" y="124" width="14" height="7"/>
+            </g>
+            <g class="welcome-heart-satellite heart-sat-right" fill="#8fe3c4">
+              <rect x="422" y="398" width="6" height="6"/><rect x="440" y="398" width="6" height="6"/>
+              <rect x="416" y="404" width="36" height="7"/><rect x="422" y="411" width="24" height="6"/><rect x="428" y="417" width="12" height="6"/>
+            </g>
+            <g class="welcome-heart-sparkles" fill="#fff2bd">
+              <rect x="118" y="112" width="6" height="6"/><rect x="446" y="370" width="6" height="6"/>
+              <rect x="90" y="392" width="5" height="5"/><rect x="470" y="126" width="5" height="5"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 560 560" role="presentation">
+            <defs>
+              <linearGradient id="welcomeSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#252653"/>
+                <stop offset=".52" stop-color="#6e4c93"/>
+                <stop offset="1" stop-color="#f2949e"/>
+              </linearGradient>
+              <linearGradient id="welcomeFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4bf7e"/>
+                <stop offset="1" stop-color="#c87872"/>
+              </linearGradient>
+              <clipPath id="welcomeWinClip"><polygon points="124,271 176,247 176,175 124,200"/></clipPath>
+              <linearGradient id="welcomeWinSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#665aae"/>
+                <stop offset="1" stop-color="#ffd09a"/>
+              </linearGradient>
+            </defs>
+            <rect width="560" height="560" fill="url(#welcomeSky)"/>
+            <g fill="#fff0b8">
+              <rect x="74" y="82" width="7" height="7"/><rect x="128" y="52" width="5" height="5"/><rect x="226" y="84" width="6" height="6"/>
+              <rect x="310" y="46" width="5" height="5"/><rect x="458" y="86" width="7" height="7"/><rect x="502" y="143" width="5" height="5"/>
+              <rect x="42" y="163" width="5" height="5"/><rect x="191" y="132" width="4" height="4"/><rect x="484" y="46" width="4" height="4"/>
+            </g>
+            <g fill="#fff1bb">
+              <rect x="412" y="62" width="34" height="8"/><rect x="403" y="70" width="20" height="9"/>
+              <rect x="438" y="70" width="20" height="34"/><rect x="430" y="104" width="20" height="10"/>
+              <rect x="410" y="114" width="34" height="8"/><rect x="403" y="79" width="9" height="24"/>
+            </g>
+            <g class="welcome-cloud cloud-one" fill="#f9d8e3" opacity=".82">
+              <rect x="66" y="208" width="84" height="16"/><rect x="82" y="192" width="54" height="16"/><rect x="98" y="180" width="26" height="12"/>
+              <rect x="54" y="224" width="108" height="10" opacity=".75"/>
+            </g>
+            <g class="welcome-cloud cloud-two" fill="#f6c9dd" opacity=".7">
+              <rect x="388" y="250" width="94" height="16"/><rect x="406" y="236" width="58" height="14"/><rect x="424" y="224" width="26" height="12"/>
+            </g>
+            <g fill="#fff4db" opacity=".16">
+              <rect x="30" y="300" width="25" height="60"/><rect x="63" y="278" width="38" height="82"/><rect x="109" y="294" width="30" height="66"/>
+              <rect x="430" y="284" width="28" height="76"/><rect x="466" y="270" width="40" height="90"/><rect x="514" y="296" width="28" height="64"/>
+            </g>
+            <ellipse cx="280" cy="472" rx="194" ry="34" fill="#1e1b46" opacity=".42"/>
+
+            <!-- 等距迷你像素屋 -->
+            <polygon points="86,184 280,286 280,452 86,350" fill="#824d65"/>
+            <polygon points="474,184 280,286 280,452 474,350" fill="#684264"/>
+            <polygon points="86,338 280,434 280,454 86,358" fill="#8f5864"/>
+            <polygon points="280,434 474,338 474,358 280,454" fill="#70435f"/>
+            <polygon points="280,246 474,338 280,434 86,338" fill="url(#welcomeFloor)" stroke="#35264f" stroke-width="7"/>
+            <path d="M86 338 280 246 474 338M280 246V98" fill="none" stroke="#35264f" stroke-width="7"/>
+            <polygon points="86,338 280,246 280,98 86,190" fill="#ffc6bb"/>
+            <polygon points="280,246 474,338 474,190 280,98" fill="#cab9ef"/>
+            <polygon points="86,313 280,221 280,246 86,338" fill="#ee9c99"/>
+            <polygon points="280,221 474,313 474,338 280,246" fill="#b3a0df"/>
+            <path d="M86 313 280 221 474 313M86 338 280 246 474 338" fill="none" stroke="#35264f" stroke-width="5"/>
+            <g opacity=".22" fill="#8e5d86">
+              <rect x="108" y="220" width="8" height="8"/><rect x="156" y="196" width="8" height="8"/><rect x="224" y="164" width="8" height="8"/>
+              <rect x="330" y="166" width="8" height="8"/><rect x="398" y="204" width="8" height="8"/><rect x="436" y="224" width="8" height="8"/>
+            </g>
+
+            <!-- 斜窗 -->
+            <polygon points="117,278 183,247 183,168 117,199" fill="#fff1d8" stroke="#35264f" stroke-width="6"/>
+            <polygon points="124,271 176,247 176,175 124,200" fill="url(#welcomeWinSky)"/>
+            <g clip-path="url(#welcomeWinClip)">
+              <rect x="158" y="188" width="14" height="14" fill="#ffe08d"/>
+              <rect x="151" y="195" width="28" height="14" fill="#ffe08d"/>
+              <polygon points="118,262 134,246 146,251 160,236 182,247 182,282 118,282" fill="#6f5a8a"/>
+              <polygon points="118,274 140,258 154,265 166,255 182,264 182,288 118,288" fill="#4c4c76"/>
+              <rect x="129" y="202" width="4" height="4" fill="#fff3c8"/><rect x="164" y="206" width="4" height="4" fill="#fff3c8"/>
+            </g>
+            <path d="M150 257 150 180M124 233 176 210" stroke="#fff1d8" stroke-width="5"/>
+
+            <!-- 墙上的像素爱心 -->
+            <polygon points="329,195 388,223 388,154 329,126" fill="#3b2b58" stroke="#ffd166" stroke-width="5"/>
+            <g fill="#ff819d">
+              <rect x="345" y="145" width="7" height="7"/><rect x="366" y="145" width="7" height="7"/>
+              <rect x="338" y="152" width="42" height="8"/><rect x="338" y="160" width="42" height="7"/>
+              <rect x="345" y="167" width="28" height="7"/><rect x="352" y="174" width="14" height="7"/>
+            </g>
+
+            <!-- 迷你沙发 -->
+            <polygon points="320,336 380,308 417,326 357,354" fill="#ffb9cb" stroke="#35264f" stroke-width="5"/>
+            <polygon points="357,354 417,326 417,360 357,388" fill="#c9678c" stroke="#35264f" stroke-width="5"/>
+            <polygon points="380,308 417,326 417,360 380,342" fill="#a8527b" stroke="#35264f" stroke-width="5"/>
+            <polygon points="331,309 381,286 398,294 348,317" fill="#ffd0dc" stroke="#35264f" stroke-width="5"/>
+            <polygon points="348,317 398,294 398,324 348,347" fill="#ec84a3" stroke="#35264f" stroke-width="5"/>
+            <rect x="350" y="316" width="16" height="16" fill="#7eddbd" stroke="#35264f" stroke-width="4" transform="rotate(-24 350 316)"/>
+            <rect x="378" y="305" width="15" height="15" fill="#ffd166" stroke="#35264f" stroke-width="4" transform="rotate(-24 378 305)"/>
+
+            <!-- 地毯、茶几与仓鼠 -->
+            <polygon points="218,376 318,329 392,365 292,414" fill="#8a70c4" stroke="#35264f" stroke-width="5"/>
+            <polygon points="230,373 316,334 378,363 292,403" fill="none" stroke="#f4d8ff" stroke-width="4" stroke-dasharray="6 6"/>
+            <polygon points="254,367 298,347 329,362 285,383" fill="#ffae90" stroke="#35264f" stroke-width="5"/>
+            <path d="M263 382 263 405M319 366 319 388" stroke="#35264f" stroke-width="6"/>
+
+            <!-- 白色仓鼠嘬嘬 -->
+            <g class="mini-hamster">
+              <rect x="336" y="356" width="12" height="12" fill="#f7f3ef" stroke="#35264f" stroke-width="4"/>
+              <rect x="358" y="356" width="12" height="12" fill="#f7f3ef" stroke="#35264f" stroke-width="4"/>
+              <rect x="339" y="359" width="5" height="5" fill="#ffb3c1"/><rect x="362" y="359" width="5" height="5" fill="#ffb3c1"/>
+              <polygon points="334,368 372,368 378,376 378,392 368,400 338,400 328,392 328,376" fill="#fffdf8" stroke="#35264f" stroke-width="5"/>
+              <rect x="334" y="374" width="38" height="20" fill="#ffffff"/>
+              <rect x="331" y="389" width="44" height="8" fill="#e9e3ea"/>
+              <rect x="339" y="373" width="5" height="6" fill="#35264f"/><rect x="362" y="373" width="5" height="6" fill="#35264f"/>
+              <rect x="350" y="381" width="6" height="5" fill="#ff8fa6"/>
+              <rect x="334" y="382" width="6" height="5" fill="#ffb3c1"/><rect x="366" y="382" width="6" height="5" fill="#ffb3c1"/>
+              <rect x="346" y="387" width="14" height="7" fill="#594250"/>
+              <rect x="351" y="388" width="4" height="5" fill="#ffe7a9"/>
+            </g>
+
+            <!-- 小盆栽 -->
+            <rect x="446" y="335" width="30" height="25" fill="#ff8fa5" stroke="#35264f" stroke-width="5"/>
+            <g fill="#66b998" stroke="#35264f" stroke-width="4">
+              <rect x="454" y="294" width="14" height="42"/><rect x="438" y="311" width="20" height="14"/><rect x="465" y="306" width="20" height="14"/>
+            </g>
+
+            <!-- 漂浮爱心与像素框 -->
+            <g class="welcome-hearts">
+              <g fill="#ff7997" transform="translate(272 151)">
+                <rect x="0" y="0" width="7" height="7"/><rect x="21" y="0" width="7" height="7"/><rect x="-7" y="7" width="42" height="8"/>
+                <rect x="0" y="15" width="28" height="7"/><rect x="7" y="22" width="14" height="7"/>
+              </g>
+              <g fill="#ffd166" transform="translate(430 95) scale(.7)">
+                <rect x="0" y="0" width="7" height="7"/><rect x="21" y="0" width="7" height="7"/><rect x="-7" y="7" width="42" height="8"/>
+                <rect x="0" y="15" width="28" height="7"/><rect x="7" y="22" width="14" height="7"/>
+              </g>
+              <g fill="#7eddbd" transform="translate(64 154) scale(.75)">
+                <rect x="0" y="0" width="7" height="7"/><rect x="21" y="0" width="7" height="7"/><rect x="-7" y="7" width="42" height="8"/>
+                <rect x="0" y="15" width="28" height="7"/><rect x="7" y="22" width="14" height="7"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="welcome-note">
+            <span class="note-tape" aria-hidden="true"></span>
+            <small>TO: <b id="welcomeNoteTo">宝宝</b></small>
+            <p>“愿这间小屋，永远为你亮着灯。”</p>
+            <span>FROM: <b id="welcomeNoteFrom">你的男孩</b></span>
+          </div>
+          <span class="art-badge badge-one">♡ PIXEL LOVE</span>
+          <span class="art-badge badge-two">仅你可见</span>
+          <span class="art-coins" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+    <p class="welcome-footnote">无需联网 · 不上传数据 · 这间小屋只保存在你的设备里</p>
+  </section>
+
+  <!-- 像素小屋主界面 -->
+  <div class="app" id="app" aria-hidden="true">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pixel-logo pixel-logo-small" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M5 21 24 5l19 16v21H5Z" fill="#ff8ca5"/>
+            <path d="M11 21v18h26V21L24 11Z" fill="#fff2da"/>
+            <path d="M19 39V28h10v11Z" fill="#7c6ac7"/>
+            <path d="M22 22h4v4h4v4h-4v4h-4v-4h-4v-4h4Z" fill="#ff6f91"/>
+            <path d="M5 21 24 5l19 16-4 4-15-12L9 25Z" fill="#ffd166"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <strong id="brandTitle">给 宝宝 的小屋</strong>
+          <span id="brandSub">FROM 你的男孩 · WITH LOVE</span>
+        </div>
+      </div>
+
+      <div class="mood-switcher" role="group" aria-label="切换窗外时段与天气">
+        <button class="mood-btn" type="button" data-mood="day" aria-pressed="false"><i class="mood-pixel mood-day"></i><span>晴昼</span></button>
+        <button class="mood-btn is-active" type="button" data-mood="sunset" aria-pressed="true"><i class="mood-pixel mood-sunset"></i><span>黄昏</span></button>
+        <button class="mood-btn" type="button" data-mood="night" aria-pressed="false"><i class="mood-pixel mood-night"></i><span>星夜</span></button>
+        <button class="mood-btn" type="button" data-mood="rain" aria-pressed="false"><i class="mood-pixel mood-rain"></i><span>雨夜</span></button>
+        <button class="mood-btn" type="button" data-mood="meteor" aria-pressed="false"><i class="mood-pixel mood-meteor"></i><span>流星</span></button>
+      </div>
+
+      <div class="top-actions">
+        <div class="clock-card" aria-label="当前时间">
+          <strong id="clockTime">20:14</strong>
+          <span id="clockDate">12月15日 · 周二</span>
+        </div>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="关闭声音" aria-pressed="true" title="声音开关">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l4-3v12l-4-3H4Z" fill="currentColor"/><path d="M15 8h2v2h2v4h-2v2h-2v-2h-2v-4h2ZM19 4h2v3h-2ZM19 17h2v3h-2Z" fill="currentColor"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l4-3v12l-4-3H4Z" fill="currentColor"/><path d="M15 8h2v2h2v2h-2v2h-2v-2h-2v-2h2ZM19 8h2v2h2v2h-2v2h-2v-2h-2v-2h2Z" fill="currentColor" opacity=".7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="stage-wrap" id="stage" aria-label="可交互的像素风等距 3D 小屋">
+        <div class="stage-rim">
+          <svg class="room-svg" id="roomSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" role="group" aria-roledescription="像素互动小屋" aria-labelledby="roomTitle roomDesc">
+            <title id="roomTitle">送给女朋友的像素风等距小屋</title>
+            <desc id="roomDesc">等距视角的立体像素房间，有嵌在左墙上的厚框窗、带封闭左侧床帮和精致双枕的小床、床上的小绿恐龙彩蛋玩偶、唱片柜、吊灯、地毯、放着可编辑像素情书的茶几、右下角的红色郁金香，以及待在房间中部最空位置的白色仓鼠嘬嘬。</desc>
+            <defs>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop id="floorStop1" offset="0" stop-color="#f0ba78"/>
+                <stop id="floorStop2" offset="1" stop-color="#c97a6f"/>
+              </linearGradient>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="skyStop1" offset="0" stop-color="#6564ad"/>
+                <stop id="skyStop2" offset="1" stop-color="#ffd09a"/>
+              </linearGradient>
+              <radialGradient id="lampGlowGrad">
+                <stop offset="0" stop-color="#fff3b0" stop-opacity=".93"/>
+                <stop offset=".42" stop-color="#ffd166" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="wallDots" width="28" height="28" patternUnits="userSpaceOnUse">
+                <rect x="5" y="5" width="4" height="4" fill="#9c6685" opacity=".14"/>
+                <rect x="19" y="18" width="3" height="3" fill="#9c6685" opacity=".11"/>
+              </pattern>
+              <pattern id="floorTiles" width="42" height="42" patternUnits="userSpaceOnUse">
+                <path d="M21 5 37 21 21 37 5 21Z" fill="none" stroke="#8e575b" stroke-width="2" opacity=".2"/>
+                <rect x="19" y="19" width="4" height="4" fill="#fff0d0" opacity=".16"/>
+              </pattern>
+              <clipPath id="windowClip">
+                <polygon points="211.5,351.9 339.4,291.6 339.4,197.6 211.5,257.9"/>
+              </clipPath>
+              <clipPath id="wallPhotoClip0">
+                <polygon points="798.2,222.8 839,242.5 839,205 798.2,185.3"/>
+              </clipPath>
+              <clipPath id="wallPhotoClip1">
+                <polygon points="856,254.6 897,276.4 897,231.5 856,212.4"/>
+              </clipPath>
+              <clipPath id="wallPhotoClip2">
+                <polygon points="913.5,276.6 954.5,298.1 954.5,254.6 913.5,234.2"/>
+              </clipPath>
+              <clipPath id="screenClip">
+                <polygon points="152.4,403.8 388.6,292.4 388.6,156.4 152.4,267.8"/>
+              </clipPath>
+              <clipPath id="floorClip">
+                <polygon points="118,454 610,222 1090,454 610,686"/>
+              </clipPath>
+            </defs>
+
+            <!-- 房间底座与阴影 -->
+            <ellipse cx="604" cy="690" rx="474" ry="35" fill="#25193f" opacity=".28"/>
+            <polygon points="118,454 610,686 610,706 118,474" fill="#8c5261"/>
+            <polygon points="610,686 1090,454 1090,474 610,706" fill="#693c59"/>
+            <polygon points="118,474 610,706 1090,474 1090,484 610,718 118,484" fill="#271c42" opacity=".28"/>
+
+            <!-- 两面立体墙 -->
+            <polygon class="wall-left" points="118,454 610,222 610,24 118,256"/>
+            <polygon class="wall-right" points="610,222 1090,454 1090,256 610,24"/>
+            <polygon points="118,256 610,24 610,222 118,454" fill="url(#wallDots)"/>
+            <polygon points="610,24 1090,256 1090,454 610,222" fill="url(#wallDots)"/>
+            <polygon class="wall-left-low" points="118,409 610,177 610,222 118,454"/>
+            <polygon class="wall-right-low" points="610,177 1090,409 1090,454 610,222"/>
+            <path d="M118 409 610 177 1090 409" fill="none" stroke="#fff1df" stroke-width="6" opacity=".52"/>
+            <path d="M118 256 610 24 1090 256" fill="none" stroke="#31264d" stroke-width="10" stroke-linejoin="miter"/>
+            <path d="M610 24V222M118 454 610 222 1090 454" fill="none" stroke="#31264d" stroke-width="10" stroke-linejoin="miter"/>
+            <path d="M610 32V226" stroke="#96719c" stroke-width="7" opacity=".7"/>
+            <path d="M132 444 600 224M620 224 1076 444" fill="none" stroke="#fff2df" stroke-width="5" opacity=".42"/>
+
+            <!-- 等距木地板 -->
+            <polygon points="118,454 610,222 1090,454 610,686" fill="#9a5b60"/>
+            <polygon points="118,454 610,222 1090,454 610,686" fill="url(#floorGrad)"/>
+            <g clip-path="url(#floorClip)">
+              <polygon points="118,454 610,222 1090,454 610,686" fill="url(#floorTiles)"/>
+              <g stroke="#925b5d" stroke-width="3" opacity=".25">
+                <path d="M118 497 610 265 1090 497M118 540 610 308 1090 540M118 583 610 351 1090 583M118 626 610 394 1090 626"/>
+                <path d="M167 430 659 662M216 407 708 639M265 383 757 615M314 360 806 592M363 337 855 569M412 314 904 546M461 290 953 522M510 267 1002 499M559 243 1051 475"/>
+                <path d="M559 243 69 475M510 267 20 499M461 290 30 522M412 314 40 546M363 337 50 569M314 360 60 592M265 383 70 615M216 407 80 638M167 430 90 661"/>
+              </g>
+            </g>
+            <path class="window-beam" points="211,420 357,350 650,604 412,651" fill="#ffe4a5" opacity=".15"/>
+            <path d="M118 454 610 222 1090 454" fill="none" stroke="#31264d" stroke-width="8" stroke-linejoin="miter"/>
+            <path d="M126 464 610 236 1082 464" fill="none" stroke="#ffe7b7" stroke-width="4" opacity=".55"/>
+
+            <!-- 嵌入左墙的厚窗框：天气与时段 -->
+            <g class="window-group interactive-svg" id="windowGroup" role="button" tabindex="0" aria-label="嵌在左墙上的厚框窗户：点击切换下一个时段">
+              <polygon points="187,376.2 363.8,292.8 363.8,168.4 187,251.8" fill="#8c5f78" stroke="#31264d" stroke-width="8"/>
+              <polygon points="196.7,370.9 354.2,296.6 354.2,178.6 196.7,252.9" fill="#fff1dc" stroke="#31264d" stroke-width="8"/>
+              <polygon points="211.5,351.9 339.4,291.6 339.4,197.6 211.5,257.9" fill="url(#skyGrad)" stroke="#8c5b72" stroke-width="6"/>
+              <g clip-path="url(#windowClip)">
+                <rect x="203" y="188" width="145" height="175" fill="url(#skyGrad)"/>
+                <g class="sky-stars" fill="#fff1b7">
+                  <rect x="222" y="274" width="6" height="6"/><rect x="254" y="230" width="5" height="5"/><rect x="325" y="216" width="7" height="7"/>
+                  <rect x="302" y="263" width="4" height="4"/><rect x="231" y="220" width="4" height="4"/><rect x="282" y="218" width="5" height="5"/>
+                  <rect class="twinkle-pixel" x="266" y="201" width="8" height="8"/><rect x="318" y="280" width="5" height="5"/>
+                </g>
+                <g class="celestial-sun">
+                  <rect x="288" y="222" width="40" height="12" fill="#ffe796" opacity=".28"/>
+                  <rect x="282" y="234" width="52" height="12" fill="#ffe796" opacity=".28"/>
+                  <rect x="301" y="219" width="22" height="38" fill="#ffe38d"/>
+                  <rect x="293" y="227" width="38" height="22" fill="#ffe38d"/>
+                  <rect x="301" y="227" width="22" height="22" fill="#fff1b7"/>
+                </g>
+                <g class="celestial-moon" fill="#fff0b4">
+                  <rect x="306" y="200" width="28" height="7"/><rect x="298" y="207" width="15" height="9"/><rect x="327" y="207" width="14" height="34"/>
+                  <rect x="321" y="241" width="12" height="10"/><rect x="306" y="251" width="23" height="7"/><rect x="298" y="214" width="8" height="28"/>
+                </g>
+                <g class="sky-clouds">
+                  <g class="cloud cloud-one">
+                    <rect x="215" y="289" width="38" height="9"/><rect x="223" y="281" width="25" height="8"/><rect x="231" y="274" width="13" height="7"/>
+                    <rect x="262" y="286" width="18" height="6"/>
+                  </g>
+                  <g class="cloud cloud-two" opacity=".6">
+                    <rect x="296" y="272" width="31" height="8"/><rect x="304" y="265" width="20" height="7"/>
+                  </g>
+                </g>
+                <polygon class="hill hill-back" points="196,352 228,326 248,336 281,305 305,322 329,307 358,324 358,390 196,390"/>
+                <polygon class="hill hill-front" points="196,371 225,352 249,359 272,344 297,358 322,342 358,359 358,395 196,395"/>
+                <g class="town-lights">
+                  <rect x="231" y="343" width="4" height="5"/><rect x="268" y="337" width="4" height="5"/><rect x="307" y="334" width="4" height="5"/><rect x="337" y="345" width="4" height="5"/>
+                </g>
+                <g class="window-rain" stroke="#e4f3ff" stroke-width="3">
+                  <line class="drop d1" x1="218" y1="260" x2="214" y2="281"/><line class="drop d2" x1="244" y1="246" x2="240" y2="269"/>
+                  <line class="drop d3" x1="270" y1="235" x2="266" y2="257"/><line class="drop d4" x1="300" y1="221" x2="296" y2="243"/>
+                  <line class="drop d5" x1="327" y1="207" x2="323" y2="230"/><line class="drop d6" x1="231" y1="303" x2="227" y2="326"/>
+                  <line class="drop d7" x1="258" y1="291" x2="254" y2="314"/><line class="drop d8" x1="288" y1="278" x2="284" y2="301"/>
+                  <line class="drop d9" x1="317" y1="265" x2="313" y2="288"/><line class="drop d10" x1="335" y1="253" x2="331" y2="276"/>
+                </g>
+                <!-- 流星模式：窗内反复划过的像素流星 -->
+                <g class="window-meteors" fill="none" stroke-linecap="square">
+                  <g class="window-meteor wm1">
+                    <line x1="305" y1="220" x2="336" y2="205" stroke="#ffe38f" stroke-width="3" opacity=".45"/>
+                    <line x1="305" y1="220" x2="327" y2="209" stroke="#fff7d2" stroke-width="4"/>
+                    <rect x="301" y="216" width="8" height="8" fill="#fff7d2" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm2">
+                    <line x1="252" y1="265" x2="288" y2="248" stroke="#b8d4ff" stroke-width="3" opacity=".48"/>
+                    <line x1="252" y1="265" x2="276" y2="254" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="248" y="261" width="7" height="7" fill="#ffffff" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm3">
+                    <line x1="320" y1="290" x2="348" y2="277" stroke="#ffd166" stroke-width="3" opacity=".48"/>
+                    <line x1="320" y1="290" x2="340" y2="281" stroke="#fff3b2" stroke-width="4"/>
+                    <rect x="316" y="286" width="8" height="8" fill="#fff3b2" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm4">
+                    <line x1="270" y1="310" x2="303" y2="295" stroke="#ffc5d8" stroke-width="3" opacity=".48"/>
+                    <line x1="270" y1="310" x2="293" y2="299" stroke="#fff0f5" stroke-width="4"/>
+                    <rect x="266" y="306" width="7" height="7" fill="#fff0f5" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm5">
+                    <line x1="326" y1="238" x2="355" y2="224" stroke="#ffe38f" stroke-width="3" opacity=".46"/>
+                    <line x1="326" y1="238" x2="347" y2="228" stroke="#fff7d2" stroke-width="4"/>
+                    <rect x="322" y="234" width="8" height="8" fill="#fff7d2" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm6">
+                    <line x1="238" y1="258" x2="268" y2="244" stroke="#b8d4ff" stroke-width="3" opacity=".5"/>
+                    <line x1="238" y1="258" x2="259" y2="248" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="234" y="254" width="7" height="7" fill="#ffffff" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm7">
+                    <line x1="292" y1="270" x2="321" y2="257" stroke="#ffc984" stroke-width="3" opacity=".46"/>
+                    <line x1="292" y1="270" x2="313" y2="260" stroke="#fff3b2" stroke-width="4"/>
+                    <rect x="288" y="266" width="8" height="8" fill="#fff3b2" stroke="none"/>
+                  </g>
+                  <g class="window-meteor wm8">
+                    <line x1="237" y1="325" x2="266" y2="311" stroke="#ffc5d8" stroke-width="3" opacity=".5"/>
+                    <line x1="237" y1="325" x2="258" y2="315" stroke="#fff0f5" stroke-width="4"/>
+                    <rect x="233" y="321" width="7" height="7" fill="#fff0f5" stroke="none"/>
+                  </g>
+                </g>
+                <polygon points="211,258 226,251 226,302 211,310" fill="#fff" opacity=".16"/>
+                <polygon points="221,264 229,260 229,301 221,305" fill="#fff" opacity=".11"/>
+                <polygon points="329,216 335,213 335,278 329,281" fill="#dff6ff" opacity=".12"/>
+              </g>
+              <!-- 窗洞侧壁与内沿，让玻璃真正嵌进墙里 -->
+              <polygon points="211.5,257.9 339.4,197.6 347.2,193.9 219.3,254.2" fill="#d3a495" stroke="#8c5b72" stroke-width="3"/>
+              <polygon points="339.4,197.6 347.2,193.9 347.2,287.7 339.4,291.6" fill="#bd877e" stroke="#8c5b72" stroke-width="3"/>
+              <polygon points="204.2,343.1 331.4,283 339.4,291.6 211.5,351.9" fill="#e8b7a5" stroke="#8c5b72" stroke-width="3"/>
+              <path d="M275.4 237.8V323.9M211.5 304.9 339.4 244.6" stroke="#fff1dc" stroke-width="8"/>
+              <path d="M271 238V324" stroke="#d7a898" stroke-width="3"/>
+              <path d="M211.5 301 339.4 241" stroke="#d7a898" stroke-width="3"/>
+              <rect x="271" y="302" width="14" height="10" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <rect x="275" y="305" width="6" height="4" fill="#fff2b2"/>
+              <!-- 紧贴墙面的突出窗台与两只墙托 -->
+              <polygon points="188,371 357,292 366,299 197,379" fill="#f2c3ad" stroke="#31264d" stroke-width="6"/>
+              <polygon points="197,379 366,299 366,311 197,391" fill="#9a5c68" stroke="#31264d" stroke-width="6"/>
+              <polygon points="188,371 197,379 197,391 188,383" fill="#75495e" stroke="#31264d" stroke-width="6"/>
+              <polygon points="197,391 366,311 365,318 200,397" fill="#e59b85" stroke="#31264d" stroke-width="5"/>
+              <rect x="189" y="391" width="13" height="18" fill="#805267" stroke="#31264d" stroke-width="5"/>
+              <rect x="351" y="316" width="13" height="18" fill="#805267" stroke="#31264d" stroke-width="5"/>
+            </g>
+
+            <!-- 安装在墙轨上的像素窗帘 -->
+            <g class="curtains" aria-hidden="true">
+              <path d="M171 244 386 142" stroke="#31264d" stroke-width="10"/>
+              <path d="M171 242 386 140" stroke="#ffd166" stroke-width="4"/>
+              <rect x="163" y="236" width="14" height="14" fill="#ffd166" stroke="#31264d" stroke-width="5"/>
+              <rect x="381" y="135" width="14" height="14" fill="#ffd166" stroke="#31264d" stroke-width="5"/>
+              <!-- 左右垂帘 -->
+              <polygon points="179,252 204,240 213,260 213,345 203,361 187,354 178,325" fill="#d86f94" stroke="#31264d" stroke-width="6"/>
+              <path d="M188 255 188 330M199 249 199 345" stroke="#ffacc0" stroke-width="4"/>
+              <polygon points="345,168 373,155 389,177 389,284 376,306 354,297 344,270" fill="#d86f94" stroke="#31264d" stroke-width="6"/>
+              <path d="M356 174 356 282M370 166 370 289" stroke="#ffacc0" stroke-width="4"/>
+              <rect x="177" y="320" width="37" height="9" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <rect x="344" y="265" width="46" height="9" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <!-- 带挂环的窗幔 -->
+              <polygon points="180,260 374,168 374,150 180,242" fill="#d86f94" stroke="#31264d" stroke-width="6"/>
+              <g fill="#ff9cb5">
+                <polygon points="190,257 204,250 204,235 190,242"/><polygon points="220,243 234,236 234,221 220,228"/>
+                <polygon points="250,229 264,222 264,207 250,214"/><polygon points="280,215 294,208 294,193 280,200"/>
+                <polygon points="310,200 324,193 324,178 310,185"/><polygon points="340,185 354,178 354,163 340,170"/>
+              </g>
+              <path d="M180 260 374 168" stroke="#ffd36e" stroke-width="5" stroke-dasharray="10 7"/>
+              <g fill="#fff1dc" stroke="#31264d" stroke-width="3">
+                <rect x="190" y="239" width="8" height="10"/><rect x="220" y="225" width="8" height="10"/>
+                <rect x="250" y="211" width="8" height="10"/><rect x="280" y="197" width="8" height="10"/>
+                <rect x="310" y="182" width="8" height="10"/><rect x="340" y="168" width="8" height="10"/>
+              </g>
+            </g>
+
+            <!-- 右墙串灯 -->
+            <g class="string-lights" aria-hidden="true">
+              <path d="M624 38 1068 252" fill="none" stroke="#3a2a57" stroke-width="6"/>
+              <path d="M624 38 1068 252" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="7 8"/>
+              <g class="bulb-block b1"><rect x="678" y="77" width="8" height="7" fill="#4d3868"/><rect x="675" y="84" width="14" height="14" fill="#ffd166"/><rect x="678" y="87" width="6" height="6" fill="#fff2b2"/></g>
+              <g class="bulb-block b2"><rect x="735" y="104" width="8" height="7" fill="#4d3868"/><rect x="732" y="111" width="14" height="14" fill="#ff8fa5"/><rect x="735" y="114" width="6" height="6" fill="#ffd4dd"/></g>
+              <g class="bulb-block b3"><rect x="793" y="131" width="8" height="7" fill="#4d3868"/><rect x="790" y="138" width="14" height="14" fill="#7eddbd"/><rect x="793" y="141" width="6" height="6" fill="#d9fff2"/></g>
+              <g class="bulb-block b4"><rect x="850" y="159" width="8" height="7" fill="#4d3868"/><rect x="847" y="166" width="14" height="14" fill="#ffd166"/><rect x="850" y="169" width="6" height="6" fill="#fff2b2"/></g>
+              <g class="bulb-block b5"><rect x="908" y="186" width="8" height="7" fill="#4d3868"/><rect x="905" y="193" width="14" height="14" fill="#b8a5f0"/><rect x="908" y="196" width="6" height="6" fill="#eee7ff"/></g>
+              <g class="bulb-block b6"><rect x="966" y="214" width="8" height="7" fill="#4d3868"/><rect x="963" y="221" width="14" height="14" fill="#ff8fa5"/><rect x="966" y="224" width="6" height="6" fill="#ffd4dd"/></g>
+              <g class="bulb-block b7"><rect x="1024" y="241" width="8" height="7" fill="#4d3868"/><rect x="1021" y="248" width="14" height="14" fill="#ffd166"/><rect x="1024" y="251" width="6" height="6" fill="#fff2b2"/></g>
+            </g>
+
+            <!-- 右墙像素爱心画框 -->
+            <g class="heart-frame" aria-hidden="true">
+              <polygon points="691.6,149.4 778,189.4 778,135.4 691.6,95.4" fill="#3b2b58" stroke="#31264d" stroke-width="8"/>
+              <polygon points="700,149.8 770,182.6 770,141.4 700,108.6" fill="none" stroke="#ffd166" stroke-width="5" stroke-dasharray="7 5"/>
+              <g class="pixel-heart-art" fill="#ff819d">
+                <rect x="727" y="114" width="14" height="7"/><rect x="748" y="114" width="14" height="7"/>
+                <rect x="720" y="121" width="49" height="7"/><rect x="720" y="128" width="49" height="7"/>
+                <rect x="727" y="135" width="35" height="7"/><rect x="734" y="142" width="21" height="7"/><rect x="741" y="149" width="7" height="6"/>
+              </g>
+            </g>
+
+            <!-- 右墙搁板与小物 -->
+            <g class="wall-shelf">
+              <polygon points="684,186 836,262 844,270 692,194" fill="#ffe0c5" stroke="#31264d" stroke-width="6"/>
+              <polygon points="692,194 844,270 844,284 692,208" fill="#a96773" stroke="#31264d" stroke-width="6"/>
+              <polygon points="700,204 744,226 744,238 700,216" fill="#c98088" opacity=".7"/>
+              <g transform="translate(706 150)">
+                <rect x="0" y="22" width="12" height="38" fill="#ff8fa5" stroke="#31264d" stroke-width="4"/>
+                <rect x="13" y="13" width="12" height="47" fill="#7eddbd" stroke="#31264d" stroke-width="4"/>
+                <rect x="26" y="27" width="10" height="33" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+                <rect x="20" y="8" width="26" height="9" fill="#b6a2ee" stroke="#31264d" stroke-width="4" transform="rotate(8 20 8)"/>
+                <rect x="2" y="29" width="7" height="5" fill="#fff2da"/><rect x="15" y="21" width="7" height="5" fill="#fff2da"/>
+              </g>
+              <g class="shelf-plant" transform="translate(786 166)">
+                <rect x="4" y="31" width="26" height="18" fill="#ff997f" stroke="#31264d" stroke-width="4"/>
+                <rect x="0" y="27" width="34" height="8" fill="#ffc2a5" stroke="#31264d" stroke-width="4"/>
+                <rect x="12" y="9" width="8" height="20" fill="#59aa8c" stroke="#31264d" stroke-width="4"/>
+                <rect x="3" y="4" width="12" height="15" fill="#79d2a9" stroke="#31264d" stroke-width="4"/>
+                <rect x="18" y="1" width="12" height="17" fill="#64bc96" stroke="#31264d" stroke-width="4"/>
+              </g>
+            </g>
+
+            <!-- 照片墙：点击插入并编辑照片 -->
+            <g class="photo-wall interactive-svg" id="photoWall" role="button" tabindex="0" aria-label="右墙照片：打开照片墙并插入自己的照片">
+              <path d="M782.8 160.5 970 247.4" fill="none" stroke="#392a55" stroke-width="5"/>
+              <path d="M782.8 160.5 970 247.4" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 5"/>
+              <g class="photo-card photo-one">
+                <polygon points="792.4,224.2 845.2,249.7 845.2,199.7 792.4,174.2" fill="#fff3dd" stroke="#31264d" stroke-width="6"/>
+                <polygon points="798.2,222.8 839,242.5 839,205 798.2,185.3" fill="#7bcfe3"/>
+                <rect x="819" y="202" width="9" height="9" fill="#ffe391"/>
+                <polygon points="798,224 814,214 826,220 839,212 839,242.5 798,222.8" fill="#6f9b7a"/>
+                <rect x="817" y="226" width="3" height="6" fill="#ffeff4"/>
+              </g>
+              <g class="photo-card photo-two">
+                <polygon points="850,256 902.8,281.5 902.8,227.5 850,202" fill="#fff3dd" stroke="#31264d" stroke-width="6"/>
+                <polygon points="856,254.6 897,276.4 897,231.5 856,212.4" fill="#f7a7b8"/>
+                <rect x="880" y="230" width="8" height="8" fill="#ffd166"/>
+                <polygon points="856,255 870,241 881,246 897,233 897,276.4 856,254.6" fill="#b26488"/>
+                <rect x="875" y="258" width="3" height="6" fill="#fff3dd"/>
+              </g>
+              <g class="photo-card photo-three">
+                <polygon points="907.6,277.8 960.4,303.4 960.4,251.4 907.6,225.8" fill="#fff3dd" stroke="#31264d" stroke-width="6"/>
+                <polygon points="913.5,276.6 954.5,298.1 954.5,254.6 913.5,234.2" fill="#313565"/>
+                <rect x="940" y="250" width="8" height="8" fill="#fff0b4"/><rect x="945" y="252" width="6" height="6" fill="#313565"/>
+                <rect x="919" y="244" width="3" height="3" fill="#fff0b4"/><rect x="932" y="252" width="3" height="3" fill="#fff0b4"/><rect x="928" y="270" width="3" height="3" fill="#fff0b4"/>
+                <polygon points="913.5,276.6 931,269 943,275 954.5,268 954.5,298.1 913.5,276.6" fill="#212850"/>
+              </g>
+              <!-- 用户插入并保存的照片会覆盖到对应相框内 -->
+              <image id="wallPhotoImage0" class="wall-custom-photo" x="798.2" y="185.3" width="40.8" height="57.2" preserveAspectRatio="xMidYMid slice" clip-path="url(#wallPhotoClip0)" href="" opacity="0"/>
+              <image id="wallPhotoImage1" class="wall-custom-photo" x="856" y="212.4" width="41" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#wallPhotoClip1)" href="" opacity="0"/>
+              <image id="wallPhotoImage2" class="wall-custom-photo" x="913.5" y="234.2" width="41" height="63.9" preserveAspectRatio="xMidYMid slice" clip-path="url(#wallPhotoClip2)" href="" opacity="0"/>
+              <g class="photo-label">
+                <rect x="856" y="310" width="108" height="25" fill="#302746" stroke="#ffd166" stroke-width="3"/>
+                <text x="910" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#fff2da">翻开回忆 →</text>
+              </g>
+            </g>
+
+            <!-- 等距像素地毯 -->
+            <g class="rug" aria-hidden="true" transform="translate(42 -26)">
+              <polygon points="541,524 718,440 866,510 689,594" fill="#6f579f" stroke="#31264d" stroke-width="7"/>
+              <polygon points="552,522 719,447 854,509 688,584" fill="#9c82d6" stroke="#f5dcff" stroke-width="5" stroke-dasharray="10 7"/>
+              <polygon points="612,513 699,472 786,513 699,555" fill="none" stroke="#ffd3df" stroke-width="5"/>
+              <polygon points="626,513 699,479 772,513 699,547" fill="none" stroke="#cbb8f4" stroke-width="4"/>
+              <path d="M582 523 671 567M717 474 811 519M634 480 552 516M774 489 722 440" fill="none" stroke="#7a62b6" stroke-width="4" opacity=".8"/>
+              <g fill="#fff1dc">
+                <rect x="650" y="486" width="7" height="7"/><rect x="742" y="483" width="7" height="7"/><rect x="696" y="521" width="7" height="7"/>
+                <rect x="590" y="512" width="5" height="5"/><rect x="804" y="512" width="5" height="5"/><rect x="696" y="454" width="5" height="5"/>
+              </g>
+              <g fill="#ff8fa5">
+                <rect x="672" y="500" width="7" height="7"/><rect x="720" y="500" width="7" height="7"/>
+                <rect x="664" y="507" width="20" height="7"/><rect x="715" y="507" width="20" height="7"/>
+                <rect x="669" y="514" width="10" height="6"/><rect x="720" y="514" width="10" height="6"/>
+                <rect x="693" y="495" width="12" height="5" fill="#ffd166"/>
+              </g>
+              <g fill="#ffd166">
+                <rect x="548" y="529" width="8" height="8"/><rect x="568" y="539" width="8" height="8"/><rect x="588" y="549" width="8" height="8"/>
+                <rect x="608" y="559" width="8" height="8"/><rect x="628" y="569" width="8" height="8"/><rect x="648" y="579" width="8" height="8"/>
+                <rect x="668" y="589" width="8" height="8"/><rect x="688" y="598" width="8" height="8"/><rect x="708" y="589" width="8" height="8"/>
+                <rect x="728" y="579" width="8" height="8"/><rect x="748" y="569" width="8" height="8"/><rect x="768" y="559" width="8" height="8"/>
+                <rect x="788" y="549" width="8" height="8"/><rect x="808" y="539" width="8" height="8"/><rect x="828" y="529" width="8" height="8"/>
+                <rect x="848" y="519" width="8" height="8"/>
+              </g>
+            </g>
+
+            <!-- 粉色等距沙发：高靠背、双坐垫、扶手、抱枕与搭毯 -->
+            <g class="sofa-group" style="display:none" aria-hidden="true">
+              <ellipse cx="568" cy="370" rx="164" ry="29" fill="#2b1e45" opacity=".24"/>
+              <!-- 四只矮脚 -->
+              <g fill="#653f63" stroke="#31264d" stroke-width="6">
+                <rect x="434" y="338" width="15" height="17"/><rect x="528" y="380" width="16" height="19"/>
+                <rect x="604" y="258" width="14" height="17"/><rect x="696" y="301" width="16" height="19"/>
+              </g>
+
+              <!-- 沙发底座 -->
+              <polygon points="442.72,319.28 610,240.4 703.48,284.48 536.2,363.36" fill="#a7527b" stroke="#31264d" stroke-width="8"/>
+              <polygon points="442.72,319.28 536.2,363.36 536.2,391.36 442.72,347.28" fill="#d47194" stroke="#31264d" stroke-width="8"/>
+              <polygon points="536.2,363.36 703.48,284.48 703.48,312.48 536.2,391.36" fill="#e480a2" stroke="#31264d" stroke-width="8"/>
+              <polygon points="610,240.4 703.48,284.48 703.48,312.48 610,268.4" fill="#b6557f" stroke="#31264d" stroke-width="8"/>
+              <path d="M550 373 691 304" stroke="#ffd4df" stroke-width="5" opacity=".72"/>
+              <path d="M550 382 690 313" stroke="#b6577e" stroke-width="4" stroke-dasharray="9 7"/>
+
+              <!-- 高靠背 -->
+              <polygon points="442.72,218.64 487,239.52 487,309.52 442.72,288.64" fill="#e17c9d" stroke="#31264d" stroke-width="8"/>
+              <polygon points="605.08,142.08 649.36,162.96 649.36,232.96 605.08,212.08" fill="#bd5c85" stroke="#31264d" stroke-width="8"/>
+              <polygon points="487,239.52 649.36,162.96 649.36,232.96 487,309.52" fill="#ee8caa" stroke="#31264d" stroke-width="8"/>
+              <polygon points="442.72,218.64 605.08,142.08 649.36,162.96 487,239.52" fill="#ffcad7" stroke="#31264d" stroke-width="8"/>
+              <path d="M459 223 597 157" stroke="#ffe1e8" stroke-width="6"/>
+              <path d="M503 247 638 183" stroke="#ffd5e0" stroke-width="5" opacity=".8"/>
+              <path d="M526 229V276M562 212V260M598 195V243M632 179V226" stroke="#c9668b" stroke-width="4" stroke-dasharray="7 6"/>
+              <g fill="#ffd166" stroke="#31264d" stroke-width="3">
+                <rect x="521" y="252" width="9" height="9"/><rect x="557" y="236" width="9" height="9"/>
+                <rect x="593" y="219" width="9" height="9"/><rect x="627" y="203" width="9" height="9"/>
+              </g>
+              <g class="sofa-pixel-heart" fill="#fff2df">
+                <rect x="548" y="258" width="7" height="5"/><rect x="563" y="258" width="7" height="5"/>
+                <rect x="543" y="263" width="32" height="5"/><rect x="543" y="268" width="32" height="5"/>
+                <rect x="549" y="273" width="20" height="5"/><rect x="555" y="278" width="8" height="5"/>
+              </g>
+
+              <!-- 独立双坐垫 -->
+              <g class="seat-cushion cushion-left">
+                <polygon points="491.92,303.2 560.8,270.72 610,293.92 541.12,326.4" fill="#ffdae5" stroke="#31264d" stroke-width="7"/>
+                <polygon points="491.92,303.2 541.12,326.4 541.12,334.4 491.92,311.2" fill="#e68ba9" stroke="#31264d" stroke-width="6"/>
+                <polygon points="541.12,326.4 610,293.92 610,301.92 541.12,334.4" fill="#d57498" stroke="#31264d" stroke-width="7"/>
+                <polygon points="560.8,270.72 610,293.92 610,301.92 560.8,278.72" fill="#c56287" stroke="#31264d" stroke-width="6"/>
+                <path d="M512 302 558 280M541 316 589 294" stroke="#f1a4bc" stroke-width="4" stroke-dasharray="6 6"/>
+              </g>
+              <g class="seat-cushion cushion-right">
+                <polygon points="575.56,263.76 639.52,233.6 688.72,256.8 624.76,286.96" fill="#ffdae5" stroke="#31264d" stroke-width="7"/>
+                <polygon points="575.56,263.76 624.76,286.96 624.76,294.96 575.56,271.76" fill="#e68ba9" stroke="#31264d" stroke-width="6"/>
+                <polygon points="624.76,286.96 688.72,256.8 688.72,264.8 624.76,294.96" fill="#d57498" stroke="#31264d" stroke-width="7"/>
+                <polygon points="639.52,233.6 688.72,256.8 688.72,264.8 639.52,241.6" fill="#c56287" stroke="#31264d" stroke-width="6"/>
+                <path d="M594 265 638 244M620 278 667 257" stroke="#f1a4bc" stroke-width="4" stroke-dasharray="6 6"/>
+              </g>
+
+              <!-- 两只抱枕 -->
+              <g class="sofa-pillow pillow-mint" transform="translate(495 254) rotate(8 23 22)">
+                <rect width="46" height="44" fill="#78d9b9" stroke="#31264d" stroke-width="7"/>
+                <rect x="7" y="7" width="32" height="30" fill="#a8edd8"/>
+                <path d="M12 12h22v20H12Z" fill="none" stroke="#4aa48a" stroke-width="4" stroke-dasharray="5 4"/>
+                <rect x="20" y="18" width="6" height="8" fill="#4aa48a"/>
+              </g>
+              <g class="sofa-pillow pillow-gold" transform="translate(578 232) rotate(-10 22 21)">
+                <rect width="44" height="42" fill="#ffd166" stroke="#31264d" stroke-width="7"/>
+                <rect x="7" y="7" width="30" height="28" fill="#ffe7a4"/>
+                <rect x="15" y="14" width="14" height="5" fill="#df866b"/><rect x="15" y="20" width="14" height="5" fill="#df866b"/>
+                <rect x="18" y="26" width="8" height="4" fill="#df866b"/>
+              </g>
+
+              <!-- 左扶手 -->
+              <g class="sofa-arm arm-left">
+                <polygon points="440.26,285.72 514.06,320.52 514.06,372.52 440.26,337.72" fill="#ed8baa" stroke="#31264d" stroke-width="7"/>
+                <polygon points="514.06,320.52 543.58,306.6 543.58,358.6 514.06,372.52" fill="#d57195" stroke="#31264d" stroke-width="7"/>
+                <polygon points="469.78,271.8 543.58,306.6 543.58,358.6 469.78,323.8" fill="#c46187" stroke="#31264d" stroke-width="7"/>
+                <polygon points="440.26,285.72 469.78,271.8 543.58,306.6 514.06,320.52" fill="#ffcbd7" stroke="#31264d" stroke-width="7"/>
+                <path d="M450 291 469 282 530 311" fill="none" stroke="#ffe1e8" stroke-width="5"/>
+                <rect x="454" y="306" width="9" height="9" fill="#ffd166" stroke="#31264d" stroke-width="3"/>
+                <path d="M520 329 538 320M520 343 538 334" stroke="#b6557e" stroke-width="4"/>
+              </g>
+
+              <!-- 右扶手 -->
+              <g class="sofa-arm arm-right">
+                <polygon points="605.08,208 678.88,242.8 678.88,294.8 605.08,260" fill="#ed8baa" stroke="#31264d" stroke-width="7"/>
+                <polygon points="678.88,242.8 710.86,227.72 710.86,279.72 678.88,294.8" fill="#d57195" stroke="#31264d" stroke-width="7"/>
+                <polygon points="637.06,192.92 710.86,227.72 710.86,279.72 637.06,244.92" fill="#bd5c85" stroke="#31264d" stroke-width="7"/>
+                <polygon points="605.08,208 637.06,192.92 710.86,227.72 678.88,242.8" fill="#ffcbd7" stroke="#31264d" stroke-width="7"/>
+                <path d="M617 211 637 202 694 229" fill="none" stroke="#ffe1e8" stroke-width="5"/>
+                <rect x="619" y="224" width="9" height="9" fill="#ffd166" stroke="#31264d" stroke-width="3"/>
+              </g>
+
+              <!-- 搭在右扶手上的格纹小毯 -->
+              <g class="sofa-throw">
+                <polygon points="644,210 672,197 704,212 677,226" fill="#ffd166" stroke="#31264d" stroke-width="6"/>
+                <polygon points="677,226 704,212 704,257 683,270 665,259 676,253" fill="#e9ac4d" stroke="#31264d" stroke-width="6"/>
+                <path d="M683 224 698 217M688 236 698 231M688 247 698 242" stroke="#fff0b4" stroke-width="4"/>
+                <g fill="#ffd166"><rect x="673" y="266" width="5" height="10"/><rect x="684" y="269" width="5" height="10"/><rect x="697" y="263" width="5" height="10"/></g>
+              </g>
+
+            </g>
+
+            <!-- 唱片柜：立体柜体 -->
+            <g class="dresser">
+              <polygon points="728.1,354.2 846.2,409.8 846.2,481.8 728.1,426.2" fill="#7664b9" stroke="#31264d" stroke-width="8"/>
+              <polygon points="846.2,409.8 974.1,349.5 974.1,421.5 846.2,481.8" fill="#9381d7" stroke="#31264d" stroke-width="8"/>
+              <polygon points="856,293.9 974.1,349.5 846.2,409.8 728.1,354.2" fill="#ffe6cf" stroke="#31264d" stroke-width="8"/>
+              <polygon points="760,354 855,309 944,351 847,396" fill="none" stroke="#efc5a8" stroke-width="5"/>
+              <path d="M777 353 850 319M867 339 928 367" stroke="#ffd5b9" stroke-width="4"/>
+              <polygon points="858,420 962,371.3 962,388.3 858,437" fill="#a896e5" stroke="#31264d" stroke-width="5"/>
+              <polygon points="858,444 962,395.5 962,411.5 858,460" fill="#a896e5" stroke="#31264d" stroke-width="5"/>
+              <rect x="903" y="402" width="11" height="11" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <rect x="903" y="425" width="11" height="11" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <rect x="872" y="412" width="8" height="8" fill="#cbbaf6"/><rect x="940" y="380" width="8" height="8" fill="#cbbaf6"/>
+              <rect x="872" y="436" width="8" height="8" fill="#cbbaf6"/><rect x="940" y="404" width="8" height="8" fill="#cbbaf6"/>
+              <g fill="#c3b4ef">
+                <rect x="886" y="337" width="6" height="6"/><rect x="894" y="333" width="6" height="6"/>
+                <rect x="886" y="383" width="6" height="6"/><rect x="900" y="377" width="6" height="6"/>
+              </g>
+              <path d="M748 372 832 412" stroke="#ffd4df" stroke-width="5" opacity=".5"/>
+              <g transform="translate(735 347) scale(.62)">
+                <polygon points="0,9 25,2 37,8 12,16" fill="#ff8fa5" stroke="#31264d" stroke-width="4"/>
+                <polygon points="12,16 37,8 37,18 12,26" fill="#d36589" stroke="#31264d" stroke-width="4"/>
+                <polygon points="0,9 12,16 12,26 0,19" fill="#ea789b" stroke="#31264d" stroke-width="4"/>
+                <rect x="12" y="10" width="10" height="6" fill="#fff0d0" transform="rotate(-16 12 10)"/>
+                <rect x="27" y="10" width="5" height="5" fill="#ffd166"/>
+              </g>
+            </g>
+
+            <!-- 唱片机 -->
+            <g class="record-player interactive-svg" id="recordPlayer" role="button" tabindex="0" aria-label="黑胶唱片机：点击播放或暂停音乐">
+              <polygon points="757.6,348.2 831.4,313.4 885.5,338.9 811.7,373.7" fill="#63486f" stroke="#31264d" stroke-width="7"/>
+              <polygon points="757.6,348.2 811.7,373.7 811.7,383.2 757.6,357.7" fill="#463354" stroke="#31264d" stroke-width="7"/>
+              <polygon points="811.7,373.7 885.5,338.9 885.5,348.4 811.7,383.2" fill="#392a4a" stroke="#31264d" stroke-width="7"/>
+              <polygon points="769,346 832,316 872,334 809,364" fill="#75587f"/>
+              <g id="vinylGroup" class="vinyl">
+                <polygon points="802,335 811,329 833,329 842,335 842,349 833,355 811,355 802,349" fill="#211a31" stroke="#140f20" stroke-width="4"/>
+                <polygon points="808,337 815,333 829,333 836,337 836,347 829,351 815,351 808,347" fill="none" stroke="#6f5a7c" stroke-width="3"/>
+                <polygon points="816,341 822,338 828,341 822,345" fill="#ff8fa5"/>
+                <rect x="820" y="339" width="4" height="4" fill="#fff2da"/>
+                <rect x="822" y="330" width="4" height="6" fill="#ffd166"/>
+              </g>
+              <path d="M866 326 855 353 839 347" fill="none" stroke="#ffe2b9" stroke-width="5" stroke-linejoin="miter"/>
+              <rect x="861" y="319" width="14" height="12" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+              <rect x="773" y="351" width="7" height="7" fill="#ff8fa5"/><rect x="783" y="347" width="7" height="7" fill="#7eddbd"/>
+              <g class="record-notes">
+                <rect class="note-pixel n1" x="844" y="294" width="6" height="19" fill="#fff0b4"/><rect class="note-pixel n1" x="844" y="294" width="15" height="6" fill="#fff0b4"/><rect class="note-pixel n1" x="837" y="310" width="11" height="8" fill="#fff0b4"/>
+                <rect class="note-pixel n2" x="869" y="282" width="6" height="16" fill="#ffd166"/><rect class="note-pixel n2" x="869" y="282" width="12" height="5" fill="#ffd166"/><rect class="note-pixel n2" x="863" y="295" width="9" height="7" fill="#ffd166"/>
+              </g>
+            </g>
+
+            <!-- 等距像素床：向右旋转 90°，床头靠墙、床尾向前，与沙发同向 -->
+            <g class="bed interactive-svg" id="bed" role="button" tabindex="0" aria-label="与沙发同向的粉色小床：床头靠墙，床尾有床柱，点击钻进被窝" transform="translate(-44.3 -20.9)">
+              <ellipse cx="492" cy="579" rx="210" ry="31" fill="#2a1d45" opacity=".23"/>
+              <!-- 床脚 -->
+              <g fill="#623b5c" stroke="#31264d" stroke-width="6">
+                <rect x="280" y="523" width="15" height="17"/><rect x="441" y="447" width="15" height="17"/>
+                <rect x="537" y="642" width="18" height="18"/><rect x="699" y="565" width="18" height="18"/>
+              </g>
+
+              <!-- 墙侧软包床头板：沿 u 轴展开，与沙发靠背平行 -->
+              <polygon points="265.6,415.6 290.2,427.2 290.2,531.2 265.6,519.6" fill="#b45d7c" stroke="#31264d" stroke-width="8"/>
+              <polygon points="437.8,334.4 462.4,346.0 462.4,450.0 437.8,438.4" fill="#a95375" stroke="#31264d" stroke-width="8"/>
+              <polygon points="290.2,427.2 462.4,346.0 462.4,450.0 290.2,531.2" fill="#d77a96" stroke="#31264d" stroke-width="8"/>
+              <polygon points="265.6,415.6 437.8,334.4 462.4,346.0 290.2,427.2" fill="#f3a5bb" stroke="#31264d" stroke-width="8"/>
+              <path d="M280 418 426 349" stroke="#ffe1e8" stroke-width="6"/>
+              <polygon points="304,433 449,364 449,444 304,513" fill="#c86d8a" stroke="#a65173" stroke-width="5"/>
+              <path d="M380 397.1V477.1M410 382.9V462.9M440 368.8V448.8" stroke="#a95578" stroke-width="4" stroke-dasharray="7 7"/>
+              <g fill="#ffd166" stroke="#31264d" stroke-width="2">
+                <rect x="376" y="432" width="8" height="8"/><rect x="406" y="418" width="8" height="8"/><rect x="436" y="404" width="8" height="8"/>
+              </g>
+              <g class="headboard-heart" fill="#ffd166">
+                <rect x="325" y="444" width="5" height="5"/><rect x="338" y="444" width="5" height="5"/>
+                <rect x="320" y="449" width="28" height="5"/><rect x="320" y="454" width="28" height="5"/>
+                <rect x="326" y="459" width="16" height="5"/><rect x="331" y="464" width="6" height="5"/>
+              </g>
+
+              <!-- 立体床架 -->
+              <polygon points="287.74,515.4 450.1,438.84 708.4,560.64 546.04,637.2" fill="#f6dfd5" stroke="#31264d" stroke-width="8"/>
+              <polygon points="546.04,637.2 708.4,560.64 708.4,574.64 546.04,651.2" fill="#b5657f" stroke="#31264d" stroke-width="8"/>
+              <polygon points="450.1,438.84 708.4,560.64 708.4,574.64 450.1,452.84" fill="#965875" stroke="#31264d" stroke-width="8"/>
+              <path d="M558 633 694 568" stroke="#eda2b4" stroke-width="5"/>
+
+              <!-- 左侧封闭床帮：盖住床架左侧，从地面一直封到床垫下沿，不再露出空洞 -->
+              <g class="bed-left-side">
+                <polygon points="287.74,473.4 546.04,595.2 546.04,651.2 287.74,529.4" fill="#b65f7e" stroke="#31264d" stroke-width="8"/>
+                <polygon points="304,491 530,598 530,635 304,529" fill="#d57896" stroke="#9d4d6d" stroke-width="4"/>
+                <path d="M360 517.4V555.4M410 541V579M460 564.6V602.6M510 588.2V626.2" stroke="#a95374" stroke-width="4" stroke-dasharray="7 6"/>
+                <path d="M302 483 532 591" stroke="#f0a2b8" stroke-width="5"/>
+                <g fill="#ffd166">
+                  <rect x="394" y="546" width="5" height="5"/><rect x="407" y="546" width="5" height="5"/>
+                  <rect x="390" y="551" width="26" height="5"/><rect x="392" y="556" width="22" height="5"/>
+                  <rect x="397" y="561" width="12" height="5"/><rect x="401" y="566" width="5" height="4"/>
+                </g>
+                <g fill="#f2a4ba">
+                  <rect x="320" y="523" width="8" height="8"/><rect x="480" y="600" width="8" height="8"/>
+                </g>
+              </g>
+
+              <!-- 厚床垫 -->
+              <g class="bed-mattress">
+                <polygon points="546.04,582.24 693.64,512.64 693.64,526.64 546.04,596.24" fill="#e7cbc1" stroke="#31264d" stroke-width="8"/>
+                <polygon points="455.02,400.12 693.64,512.64 693.64,526.64 455.02,414.12" fill="#d3b1b6" stroke="#31264d" stroke-width="8"/>
+                <polygon points="307.42,469.72 455.02,400.12 693.64,512.64 546.04,582.24" fill="#fff4e8" stroke="#31264d" stroke-width="8"/>
+                <path d="M324 466 454 409 678 516 552 574" fill="none" stroke="#ead8cd" stroke-width="4" stroke-dasharray="8 7"/>
+                <path d="M554 590 684 529" stroke="#f1b8c6" stroke-width="4" stroke-dasharray="10 7"/>
+              </g>
+
+              <!-- 床头两个有厚度的独立枕头 -->
+              <g class="bed-pillows">
+                <g class="bed-pillow pillow-ivory">
+                  <!-- 底层阴影、侧面厚度、上层枕套 -->
+                  <polygon points="484.54,465.76 430.42,440.24 381.22,463.44 435.34,489" fill="#c9b0bd" stroke="#31264d" stroke-width="7"/>
+                  <polygon points="484.54,458.2 430.42,432.7 381.22,455.9 435.34,481.4" fill="#ead7ce" stroke="#31264d" stroke-width="7"/>
+                  <polygon points="484.54,452.76 430.42,427.24 381.22,450.44 435.34,476" fill="#fff7e8" stroke="#31264d" stroke-width="7"/>
+                  <!-- 滚边和内层枕面 -->
+                  <polygon points="473.18,452.51 430.96,432.6 392.59,450.7 434.8,470.79" fill="#f7e5d9" stroke="#efb2c1" stroke-width="4"/>
+                  <polygon points="462.84,452.27 431.45,432.27 402.92,451.87 434.31,471.88" fill="#fffdf8" stroke="#e6cdc0" stroke-width="3"/>
+                  <!-- 折痕与角部高光 -->
+                  <path d="M415 435 438 446M398 447 421 458M453 465 468 458" stroke="#dfc5ba" stroke-width="4"/>
+                  <polygon points="455,446 473,452 459,461 445,454" fill="#ffe1e8"/>
+                  <!-- 刺绣小爱心 -->
+                  <g fill="#ff8fa5">
+                    <rect x="426" y="444" width="5" height="5"/><rect x="437" y="444" width="5" height="5"/>
+                    <rect x="421" y="449" width="26" height="5"/><rect x="421" y="454" width="26" height="4"/>
+                    <rect x="425" y="458" width="18" height="4"/><rect x="431" y="462" width="6" height="4"/>
+                  </g>
+                  <rect x="434" y="450" width="5" height="5" fill="#ffd166"/>
+                  <!-- 枕角小标签与亮点 -->
+                  <rect x="464" y="456" width="8" height="7" fill="#7eddb9" stroke="#31264d" stroke-width="2"/>
+                  <g fill="#fff"><rect x="391" y="445" width="5" height="5"/><rect x="447" y="469" width="4" height="4"/></g>
+                </g>
+                <g class="bed-pillow pillow-blush">
+                  <polygon points="555.88,497.4 501.76,471.88 452.56,495.08 506.68,520.64" fill="#c8a9b7" stroke="#31264d" stroke-width="7"/>
+                  <polygon points="555.88,491.4 501.76,465.88 452.56,489.08 506.68,514.64" fill="#dba8bb" stroke="#31264d" stroke-width="7"/>
+                  <polygon points="555.88,486.4 501.76,460.88 452.56,484.08 506.68,509.64" fill="#ffc4d4" stroke="#31264d" stroke-width="7"/>
+                  <polygon points="544.52,486.15 502.3,466.24 463.93,484.34 506.14,504.43" fill="#ffaec4" stroke="#f28ca9" stroke-width="4"/>
+                  <polygon points="534.18,485.91 502.79,465.91 474.26,485.51 505.65,505.52" fill="#ffe0e8" stroke="#f4a0b8" stroke-width="3"/>
+                  <path d="M487 467 510 478M470 480 493 491M528 500 544 493" stroke="#ed9bb2" stroke-width="4"/>
+                  <polygon points="526,479 545,486 531,495 516,488" fill="#fff2f5"/>
+                  <!-- 白色小花刺绣 -->
+                  <g fill="#fffaf0">
+                    <rect x="502" y="475" width="6" height="7"/><rect x="502" y="489" width="6" height="7"/>
+                    <rect x="495" y="482" width="7" height="6"/><rect x="509" y="482" width="7" height="6"/>
+                    <rect x="499" y="479" width="12" height="12"/>
+                  </g>
+                  <rect x="502" y="482" width="6" height="6" fill="#ffd166"/>
+                  <g fill="#fff7e8"><rect x="461" y="480" width="4" height="4"/><rect x="539" y="487" width="4" height="4"/></g>
+                  <rect x="465" y="487" width="8" height="7" fill="#ffd166" stroke="#31264d" stroke-width="2"/>
+                </g>
+              </g>
+
+              <!-- 拼布被：沿床身向前，与沙发正面同向 -->
+              <g class="bed-blanket">
+                <polygon points="543.58,580.72 698.56,507.64 698.56,524.64 543.58,597.72" fill="#8976ca" stroke="#31264d" stroke-width="8"/>
+                <g fill="#ffd166">
+                  <rect x="553" y="588" width="7" height="11"/><rect x="574" y="578" width="7" height="11"/>
+                  <rect x="595" y="568" width="7" height="11"/><rect x="616" y="558" width="7" height="11"/>
+                  <rect x="637" y="548" width="7" height="11"/><rect x="658" y="538" width="7" height="11"/><rect x="679" y="528" width="7" height="11"/>
+                </g>
+                <polygon points="400.9,513.44 555.88,440.36 698.56,507.64 543.58,580.72" fill="#b5a1ec" stroke="#31264d" stroke-width="8"/>
+                <path d="M462 540 610 470M497 556 644 487M526 570 674 501M472 517 571 563M507 501 605 547M541 484 640 531M576 468 674 515" stroke="#8e7dd0" stroke-width="4" stroke-dasharray="7 7"/>
+                <path d="M443 492 544 444M602 462 674 495" stroke="#e5dcff" stroke-width="4" opacity=".85"/>
+                <g class="blanket-heart" fill="#fff2df">
+                  <rect x="578" y="486" width="7" height="6"/><rect x="595" y="486" width="7" height="6"/>
+                  <rect x="571" y="492" width="38" height="7"/><rect x="573" y="499" width="34" height="7"/>
+                  <rect x="580" y="506" width="20" height="7"/><rect x="586" y="513" width="8" height="6"/>
+                </g>
+                <g fill="#fff1dc">
+                  <rect x="532" y="492" width="6" height="6"/><rect x="650" y="482" width="6" height="6"/><rect x="606" y="540" width="6" height="6"/>
+                </g>
+                <!-- 翻折被头 -->
+                <polygon points="400.9,513.44 555.88,440.36 585.4,454.28 430.42,527.36" fill="#fff0e4" stroke="#31264d" stroke-width="8"/>
+                <path d="M419 507 560 442" stroke="#e69dac" stroke-width="5" stroke-dasharray="9 6"/>
+                <polygon points="416,510 556,446 570,452 430,516" fill="none" stroke="#f2b5c2" stroke-width="4"/>
+              </g>
+
+              <!-- 床尾板与床柱：沿 u 轴展开，与沙发前沿平行 -->
+              <g class="footboard">
+                <polygon points="710.86,515.16 733,525.6 733,573.6 710.86,563.16" fill="#ab5577" stroke="#31264d" stroke-width="8"/>
+                <polygon points="563.26,605.64 733,525.6 733,573.6 563.26,653.64" fill="#d67494" stroke="#31264d" stroke-width="8"/>
+                <polygon points="541.12,595.2 710.86,515.16 733,525.6 563.26,605.64" fill="#f29bb3" stroke="#31264d" stroke-width="8"/>
+                <polygon points="578,611 718,545 718,573 578,639" fill="#e287a5" stroke="#b35a7a" stroke-width="4"/>
+                <g fill="#ffd166">
+                  <rect x="636" y="576" width="6" height="5"/><rect x="651" y="576" width="6" height="5"/>
+                  <rect x="629" y="581" width="35" height="6"/><rect x="632" y="587" width="29" height="6"/>
+                  <rect x="638" y="593" width="17" height="6"/><rect x="644" y="599" width="6" height="5"/>
+                </g>
+                <rect x="556" y="588" width="17" height="66" fill="#f29bb3" stroke="#31264d" stroke-width="7"/>
+                <rect x="560" y="593" width="8" height="8" fill="#ffd166"/>
+                <rect x="726" y="518" width="17" height="65" fill="#d67494" stroke="#31264d" stroke-width="7"/>
+                <rect x="730" y="523" width="8" height="8" fill="#ffd166"/>
+              </g>
+            </g>
+
+            <!-- 床上的小绿恐龙玩偶：彩蛋二 -->
+            <g class="bed-dino interactive-svg" id="dino" role="button" tabindex="0" aria-label="小绿恐龙玩偶：点击听它说三句话">
+              <g transform="translate(466 470)">
+                <ellipse cx="31" cy="43" rx="28" ry="6" fill="#382654" opacity=".22"/>
+                <!-- 小尾巴 -->
+                <polygon points="14,28 3,21 0,27 5,35 19,38" fill="#55b984" stroke="#31264d" stroke-width="5"/>
+                <!-- 背刺 -->
+                <polygon points="20,18 25,10 30,18" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+                <polygon points="30,16 36,8 41,17" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+                <polygon points="40,17 46,10 50,20" fill="#ffd166" stroke="#31264d" stroke-width="4"/>
+                <!-- 身体与肚皮 -->
+                <polygon points="14,24 43,19 53,27 50,42 23,45 12,37" fill="#6fd39b" stroke="#31264d" stroke-width="5"/>
+                <polygon points="29,27 45,25 46,39 29,41" fill="#b6f1cd"/>
+                <!-- 小脚 -->
+                <rect x="20" y="38" width="13" height="10" fill="#55b984" stroke="#31264d" stroke-width="4"/>
+                <rect x="38" y="36" width="13" height="11" fill="#55b984" stroke="#31264d" stroke-width="4"/>
+                <!-- 脑袋与长嘴 -->
+                <polygon points="34,10 51,7 61,13 64,22 58,30 44,31 34,24" fill="#7bdfa9" stroke="#31264d" stroke-width="5"/>
+                <polygon points="49,18 64,18 64,27 53,29 47,25" fill="#b6f1cd" stroke="#31264d" stroke-width="4"/>
+                <rect x="56" y="20" width="3" height="3" fill="#31264d"/>
+                <rect x="45" y="11" width="6" height="7" fill="#31264d"/><rect x="46" y="11" width="2" height="2" fill="#fff"/>
+                <rect x="40" y="20" width="7" height="5" fill="#ff9fb1"/>
+                <!-- 小短手 -->
+                <rect x="43" y="28" width="10" height="5" fill="#55b984" stroke="#31264d" stroke-width="3"/>
+                <rect x="15" y="29" width="4" height="7" fill="#b6f1cd"/>
+                <g class="secret-sparkle sparkle-dino" fill="#ffe58f">
+                  <rect x="52" y="-11" width="5" height="5"/><rect x="58" y="-17" width="5" height="5" opacity=".8"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- 等距像素茶几 -->
+            <g class="coffee-table interactive-svg" id="coffeeTable" role="button" tabindex="0" aria-label="像素茶几：碰一碰两只杯子" transform="translate(29.52 -13.92)">
+              <rect x="678" y="501" width="13" height="35" fill="#70485f" stroke="#31264d" stroke-width="6"/>
+              <rect x="766" y="459" width="13" height="35" fill="#70485f" stroke="#31264d" stroke-width="6"/>
+              <polygon points="610,466.4 698.6,424.6 772.4,459.4 683.8,501.2" fill="#ffb38d" stroke="#31264d" stroke-width="8"/>
+              <polygon points="610,466.4 683.8,501.2 683.8,511.2 610,476.4" fill="#da7c7d" stroke="#31264d" stroke-width="7"/>
+              <polygon points="683.8,501.2 772.4,459.4 772.4,469.4 683.8,511.2" fill="#b96573" stroke="#31264d" stroke-width="7"/>
+              <polygon points="634,466 697,436 747,460 684,490" fill="#ffd0ad"/>
+              <path d="M649 469 703 443M660 479 729 445M669 485 744 453" stroke="#f0a17f" stroke-width="4" opacity=".8"/>
+              <polygon points="662,453 678,445 692,451 676,460" fill="#fff0dd" stroke="#31264d" stroke-width="3"/>
+              <polygon points="714,467 729,460 742,466 727,474" fill="#72d6b5" stroke="#31264d" stroke-width="3"/>
+              <!-- 两只像素杯子 -->
+              <g class="mug mug-one" transform="translate(671 439)">
+                <rect class="steam-pixel s1" x="5" y="-13" width="4" height="9" fill="#fff8e8"/>
+                <rect class="steam-pixel s2" x="13" y="-18" width="4" height="12" fill="#fff8e8"/>
+                <rect x="0" y="0" width="22" height="21" fill="#fff2df" stroke="#31264d" stroke-width="5"/>
+                <rect x="22" y="5" width="8" height="11" fill="none" stroke="#31264d" stroke-width="5"/>
+                <rect x="2" y="3" width="18" height="5" fill="#ff8fa5"/>
+                <rect x="8" y="9" width="6" height="6" fill="#ff8fa5"/>
+              </g>
+              <g class="mug mug-two" transform="translate(722 452)">
+                <rect class="steam-pixel s1" x="4" y="-13" width="4" height="9" fill="#fff8e8"/>
+                <rect class="steam-pixel s3" x="12" y="-16" width="4" height="10" fill="#fff8e8"/>
+                <rect x="0" y="0" width="21" height="20" fill="#76d5b5" stroke="#31264d" stroke-width="5"/>
+                <rect x="21" y="5" width="8" height="10" fill="none" stroke="#31264d" stroke-width="5"/>
+                <rect x="2" y="3" width="17" height="5" fill="#ffd166"/>
+                <rect x="8" y="9" width="5" height="6" fill="#ffd166"/>
+              </g>
+            </g>
+
+            <!-- 彩蛋一：茶几上打开的像素情书小书 -->
+            <g class="coffee-letter interactive-svg" id="letter" role="button" tabindex="0" aria-label="茶几上的像素情书：翻开并编辑四页情书" transform="translate(29.52 -13.92)">
+              <g transform="translate(676 421) rotate(-7 27 16)">
+                <polygon points="1,22 27,12 53,22 27,36" fill="#3a263b" opacity=".22"/>
+                <!-- 酒红色书封 -->
+                <polygon points="1,15 27,24 53,13 53,25 27,36 1,26" fill="#c33d5d" stroke="#31264d" stroke-width="5" stroke-linejoin="miter"/>
+                <!-- 左右翻开的内页 -->
+                <polygon points="3,11 27,19 27,31 3,23" fill="#fff3df" stroke="#31264d" stroke-width="4" stroke-linejoin="miter"/>
+                <polygon points="27,19 51,9 51,21 27,31" fill="#ffe9d4" stroke="#31264d" stroke-width="4" stroke-linejoin="miter"/>
+                <!-- 书脊与文字横线 -->
+                <path d="M27 19V31" stroke="#31264d" stroke-width="3"/>
+                <path d="M8 15 21 19M8 19 21 23M32 19 46 13M32 23 46 17" stroke="#c9948c" stroke-width="3"/>
+                <!-- 粉色书签与页角爱心 -->
+                <polygon points="39,13 45,11 45,27 42,25 39,28" fill="#ff7f9e" stroke="#31264d" stroke-width="2.5"/>
+                <g fill="#e95570">
+                  <rect x="10" y="13" width="3" height="3"/><rect x="16" y="13" width="3" height="3"/>
+                  <rect x="8" y="16" width="13" height="3"/><rect x="10" y="19" width="9" height="3"/><rect x="13" y="22" width="3" height="2"/>
+                </g>
+                <path d="M4 12 26 19 49 10" fill="none" stroke="#fff" stroke-width="1.5" opacity=".55"/>
+              </g>
+              <g class="secret-sparkle sparkle-letter" fill="#ffe58f">
+                <rect x="735" y="425" width="5" height="5"/><rect x="741" y="419" width="5" height="5" opacity=".8"/>
+              </g>
+            </g>
+
+            <!-- 白色仓鼠嘬嘬与跑轮 -->
+            <g class="hamster interactive-svg" id="hamster" role="button" tabindex="0" aria-label="白色仓鼠嘬嘬：点击逗逗它">
+              <g class="hamster-art" transform="translate(173 34) scale(0.58)">
+              <ellipse cx="730" cy="608" rx="71" ry="13" fill="#2d2047" opacity=".25"/>
+              <!-- 像素跑轮 -->
+              <g class="hamster-wheel">
+                <polygon points="820,509 838,516 851,529 858,547 858,565 851,583 838,596 820,603 802,596 789,583 782,565 782,547 789,529 802,516" fill="#332b55" stroke="#ffd166" stroke-width="9"/>
+                <polygon points="820,526 834,531 843,543 843,569 834,581 820,586 806,581 797,569 797,543 806,531" fill="#201b39"/>
+                <rect x="818" y="513" width="5" height="30" fill="#ffd166"/><rect x="818" y="568" width="5" height="31" fill="#ffd166"/>
+                <rect x="787" y="563" width="31" height="5" fill="#ffd166"/><rect x="824" y="563" width="31" height="5" fill="#ffd166"/>
+                <rect x="814" y="559" width="13" height="13" fill="#ff8fa5" stroke="#31264d" stroke-width="4"/>
+                <rect x="829" y="603" width="25" height="8" fill="#6f5eaf" stroke="#31264d" stroke-width="5"/>
+              </g>
+              <!-- 小食盆 -->
+              <g class="food-bowl">
+                <polygon points="646,597 680,597 674,611 652,611" fill="#7eddbd" stroke="#31264d" stroke-width="5"/>
+                <rect x="651" y="592" width="7" height="7" fill="#ffd166"/><rect x="661" y="590" width="7" height="8" fill="#ffb0be"/><rect x="669" y="593" width="6" height="6" fill="#fff0cf"/>
+              </g>
+              <!-- 白色绒毛耳朵 -->
+              <rect x="699" y="511" width="18" height="22" fill="#f5f0ed" stroke="#31264d" stroke-width="7"/>
+              <rect x="704" y="517" width="8" height="9" fill="#ffb5c0"/>
+              <rect x="745" y="511" width="18" height="22" fill="#f5f0ed" stroke="#31264d" stroke-width="7"/>
+              <rect x="750" y="517" width="8" height="9" fill="#ffb5c0"/>
+              <!-- 纯白身体：阶梯像素轮廓 -->
+              <polygon class="hamster-body" points="710,520 750,520 750,529 758,529 758,542 767,542 767,556 778,556 778,584 770,584 770,596 760,596 760,604 700,604 700,596 690,596 690,584 682,584 682,556 693,556 693,542 702,542 702,529 710,529" fill="#f8f4f0" stroke="#31264d" stroke-width="7"/>
+              <polygon points="713,524 747,524 747,531 754,531 754,543 744,543 744,536 716,536 716,543 706,543 706,531 713,531" fill="#ffffff"/>
+              <!-- 雪白肚子和腮帮 -->
+              <polygon points="702,548 758,548 758,556 768,556 768,584 758,584 758,594 702,594 702,584 692,584 692,556 702,556" fill="#ffffff"/>
+              <polygon points="692,556 702,556 702,548 758,548 758,556 768,556 768,565 694,565" fill="#f2edf0"/>
+              <g fill="#e4dce6">
+                <rect x="704" y="586" width="52" height="8"/><rect x="712" y="579" width="10" height="7"/><rect x="740" y="579" width="10" height="7"/>
+              </g>
+              <!-- 眼睛、鼻子、嘴 -->
+              <rect x="705" y="549" width="8" height="10" fill="#31264d"/><rect x="747" y="549" width="8" height="10" fill="#31264d"/>
+              <rect x="707" y="550" width="3" height="3" fill="#fff"/><rect x="749" y="550" width="3" height="3" fill="#fff"/>
+              <rect x="726" y="560" width="8" height="6" fill="#ff8fa5"/>
+              <rect x="722" y="568" width="4" height="5" fill="#593b48"/><rect x="734" y="568" width="4" height="5" fill="#593b48"/><rect x="726" y="573" width="8" height="4" fill="#593b48"/>
+              <rect x="690" y="565" width="12" height="10" fill="#ff9fb1"/><rect x="758" y="565" width="12" height="10" fill="#ff9fb1"/>
+              <!-- 脸颊小胡须 -->
+              <rect x="678" y="571" width="10" height="3" fill="#31264d"/><rect x="676" y="579" width="11" height="3" fill="#31264d"/>
+              <rect x="772" y="571" width="10" height="3" fill="#31264d"/><rect x="774" y="579" width="11" height="3" fill="#31264d"/>
+              <!-- 雪白小爪子、粉色肉垫与葵花籽 -->
+              <rect x="687" y="582" width="19" height="12" fill="#f6f1ed" stroke="#31264d" stroke-width="5"/>
+              <rect x="754" y="582" width="19" height="12" fill="#f6f1ed" stroke="#31264d" stroke-width="5"/>
+              <rect x="692" y="586" width="5" height="4" fill="#ffb0c0"/><rect x="759" y="586" width="5" height="4" fill="#ffb0c0"/>
+              <polygon points="718,583 733,579 744,584 738,596 723,597" fill="#4e3549" stroke="#31264d" stroke-width="4"/>
+              <rect x="728" y="582" width="5" height="13" fill="#fff0cf"/>
+              <rect x="700" y="597" width="20" height="10" fill="#f1eae8" stroke="#31264d" stroke-width="5"/>
+              <rect x="740" y="597" width="20" height="10" fill="#f1eae8" stroke="#31264d" stroke-width="5"/>
+              <rect x="706" y="601" width="5" height="3" fill="#ffb0c0"/><rect x="746" y="601" width="5" height="3" fill="#ffb0c0"/>
+              <g class="secret-sparkle sparkle-hamster" fill="#fff0b4">
+                <rect x="766" y="512" width="5" height="5"/><rect x="771" y="506" width="5" height="5" opacity=".8"/>
+              </g>
+              </g>
+            </g>
+
+            <!-- 右下角红色郁金香 -->
+            <g class="big-plant tulip-pot interactive-svg" id="bigPlant" role="button" tabindex="0" aria-label="红色郁金香：点击查看藏在花里的彩蛋语录" transform="translate(468 -184)">
+              <ellipse cx="580" cy="630" rx="54" ry="11" fill="#2b1e45" opacity=".25"/>
+              <!-- 郁金香的叶片、花茎与三朵红花 -->
+              <g class="plant-leaves">
+                <!-- 像素叶片 -->
+                <polygon points="574,586 552,556 538,530 551,531 571,552 581,586" fill="#58b77f" stroke="#31264d" stroke-width="6"/>
+                <polygon points="580,586 584,538 595,508 604,512 598,545 589,586" fill="#68c88d" stroke="#31264d" stroke-width="6"/>
+                <polygon points="586,586 602,549 621,530 629,538 614,563 595,586" fill="#4ea974" stroke="#31264d" stroke-width="6"/>
+                <path d="M556 549 576 580M592 521 583 574M610 544 591 580" stroke="#a7ebc0" stroke-width="4"/>
+                <!-- 花茎 -->
+                <rect x="545" y="505" width="8" height="82" fill="#3f9166" stroke="#31264d" stroke-width="5"/>
+                <rect x="576" y="484" width="8" height="103" fill="#4aa474" stroke="#31264d" stroke-width="5"/>
+                <rect x="607" y="520" width="8" height="67" fill="#3f9166" stroke="#31264d" stroke-width="5"/>
+                <!-- 左侧红色郁金香 -->
+                <g class="tulip-bloom bloom-left">
+                  <rect x="533" y="480" width="10" height="25" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="555" y="480" width="10" height="25" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="543" y="470" width="12" height="29" fill="#ff6176" stroke="#31264d" stroke-width="5"/>
+                  <polygon points="534,490 564,490 559,514 539,514" fill="#e93d59" stroke="#31264d" stroke-width="5"/>
+                  <rect x="539" y="495" width="5" height="13" fill="#ff7f8d"/>
+                  <rect x="551" y="492" width="5" height="8" fill="#b92343"/>
+                </g>
+                <!-- 中央最高的红色郁金香 -->
+                <g class="tulip-bloom bloom-center">
+                  <rect x="564" y="459" width="10" height="26" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="586" y="459" width="10" height="26" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="574" y="448" width="12" height="30" fill="#ff6176" stroke="#31264d" stroke-width="5"/>
+                  <polygon points="565,469 595,469 590,493 570,493" fill="#ed405c" stroke="#31264d" stroke-width="5"/>
+                  <rect x="570" y="474" width="5" height="14" fill="#ff8491"/>
+                  <rect x="582" y="471" width="5" height="9" fill="#b92343"/>
+                </g>
+                <!-- 右侧红色郁金香 -->
+                <g class="tulip-bloom bloom-right">
+                  <rect x="595" y="493" width="10" height="26" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="617" y="493" width="10" height="26" fill="#d93654" stroke="#31264d" stroke-width="5"/>
+                  <rect x="605" y="482" width="12" height="30" fill="#ff6176" stroke="#31264d" stroke-width="5"/>
+                  <polygon points="596,503 626,503 621,527 601,527" fill="#e93d59" stroke="#31264d" stroke-width="5"/>
+                  <rect x="601" y="508" width="5" height="13" fill="#ff7f8d"/>
+                  <rect x="613" y="505" width="5" height="9" fill="#b92343"/>
+                </g>
+              </g>
+              <!-- 薄荷色像素陶瓷花盆 -->
+              <polygon points="550,586 610,586 601,630 557,630" fill="#62b899" stroke="#31264d" stroke-width="8"/>
+              <polygon points="555,601 603,601 596,625 561,625" fill="#7ad2b4"/>
+              <polygon points="544,576 616,576 609,595 550,595" fill="#92e4c7" stroke="#31264d" stroke-width="8"/>
+              <path d="M559 606h39M561 617h34" stroke="#b1f1dc" stroke-width="5"/>
+              <g fill="#ffd166">
+                <rect x="568" y="605" width="7" height="7"/><rect x="584" y="612" width="7" height="7"/><rect x="570" y="620" width="7" height="6"/>
+              </g>
+              <g class="secret-sparkle sparkle-tulip" fill="#ffe58f">
+                <rect x="622" y="449" width="5" height="5"/><rect x="627" y="443" width="5" height="5" opacity=".8"/>
+              </g>
+            </g>
+
+            <!-- 房间中央的像素吊灯 -->
+            <g class="pendant-lamp interactive-svg" id="lampGroup" role="button" tabindex="0" aria-label="像素吊灯：点击开关灯光">
+              <circle class="lamp-glow" cx="640" cy="149" r="178" fill="url(#lampGlowGrad)"/>
+              <rect x="636" y="18" width="8" height="86" fill="#5a3f68" stroke="#31264d" stroke-width="5"/>
+              <rect x="622" y="11" width="36" height="13" fill="#ff9fb5" stroke="#31264d" stroke-width="5"/>
+              <g class="lamp-rays" fill="#ffe694">
+                <rect x="575" y="112" width="10" height="8"/><rect x="563" y="131" width="13" height="8"/>
+                <rect x="695" y="111" width="10" height="8"/><rect x="708" y="130" width="13" height="8"/>
+              </g>
+              <polygon class="lamp-shade" points="606,108 674,108 692,150 588,150" fill="#ffd166" stroke="#31264d" stroke-width="8"/>
+              <polygon class="lamp-shine" points="619,113 648,113 635,126 609,126" fill="#fff0b0"/>
+              <path d="M602 137h84" stroke="#e9a843" stroke-width="5" stroke-dasharray="8 6"/>
+              <polygon class="lamp-inner" points="594,150 686,150 679,162 601,162" fill="#ff9d72" stroke="#31264d" stroke-width="6"/>
+              <rect x="632" y="158" width="16" height="13" fill="#ffe694" stroke="#31264d" stroke-width="4"/>
+              <path d="M676 150 684 176" stroke="#31264d" stroke-width="4"/>
+              <rect x="679" y="174" width="11" height="13" fill="#ff819d" stroke="#31264d" stroke-width="4"/>
+            </g>
+
+            <!-- 夜里整体压暗 -->
+            <polygon class="room-tint" points="118,24 610,24 1090,256 1090,454 610,706 118,474" pointer-events="none"/>
+
+            <!-- 投影幕布：电影之夜，落在窗帘正右侧的空墙面上 -->
+            <g class="projector-screen" id="projectorScreen" aria-hidden="true">
+              <g class="projector-unit" aria-hidden="true">
+                <rect x="258" y="35" width="24" height="24" fill="#5e486c" stroke="#31264d" stroke-width="6"/>
+                <rect x="249" y="29" width="42" height="12" fill="#80638c" stroke="#31264d" stroke-width="6"/>
+              </g>
+              <g class="projector-screen-panel" transform="translate(334.929 -15.771) scale(0.585)">
+              <polygon points="132.6,417.6 409,295.8 409,130.8 132.6,252.6" fill="#2b2346" stroke="#31264d" stroke-width="9"/>
+              <polygon points="143.6,411.8 398.6,284.8 398.6,143.8 143.6,270.8" fill="#191729"/>
+              <polygon points="152.4,267.8 388.6,156.4 388.6,292.4 152.4,403.8" fill="#181629"/>
+              <g clip-path="url(#screenClip)">
+                <!-- 第一部：日落之前 -->
+                <g class="film film-one">
+                  <rect x="145" y="150" width="250" height="270" fill="#f29a78"/>
+                  <rect x="145" y="150" width="250" height="75" fill="#f9c491"/>
+                  <rect x="337" y="215" width="40" height="15" fill="#ffe8a2"/><rect x="329" y="230" width="56" height="26" fill="#ffe8a2"/><rect x="337" y="256" width="40" height="15" fill="#ffe8a2"/>
+                  <g class="film-cloud" fill="#fff0dc" opacity=".7"><rect x="160" y="207" width="50" height="11"/><rect x="170" y="198" width="30" height="9"/><rect x="290" y="235" width="38" height="8"/></g>
+                  <polygon points="145,316 212,264 260,284 309,250 395,292 395,330 145,430" fill="#b35f72"/>
+                  <polygon points="145,350 230,305 282,328 334,296 395,330 395,430 145,430" fill="#704563"/>
+                  <polygon points="260,304 282,290 304,304 304,329 260,350" fill="#3f2d4a"/>
+                  <rect x="186" y="190" width="5" height="5" fill="#fff2c8"/><rect x="276" y="180" width="5" height="5" fill="#fff2c8"/>
+                </g>
+                <!-- 第二部：海边的风 -->
+                <g class="film film-two">
+                  <rect x="145" y="150" width="250" height="270" fill="#2e5079"/>
+                  <rect x="145" y="150" width="250" height="95" fill="#517fa5" opacity=".62"/>
+                  <rect x="209" y="211" width="40" height="15" fill="#fff0b8"/><rect x="201" y="226" width="56" height="28" fill="#fff0b8"/><rect x="209" y="254" width="40" height="15" fill="#fff0b8"/>
+                  <rect x="235" y="215" width="28" height="40" fill="#355a82"/>
+                  <g fill="#fff2c9"><rect x="170" y="200" width="5" height="5"/><rect x="300" y="185" width="6" height="6"/><rect x="342" y="220" width="5" height="5"/><rect x="274" y="242" width="4" height="4"/></g>
+                  <polygon points="145,306 395,306 395,350 145,430" fill="#346489"/>
+                  <g class="sea-waves" fill="none" stroke="#a9d3df" stroke-width="6">
+                    <path d="M145 323h36v-8h24v8h35v-8h32v8h38v-8h32v8h53"/>
+                    <path d="M176 353h32v-8h27v8h40v-8h28v8h39v-8h29v8h35" opacity=".64"/>
+                    <path d="M145 387h44v-8h31v8h40v-8h30v8h45v-8h35v8h25" opacity=".48"/>
+                  </g>
+                  <polygon points="280,310 326,310 316,321 289,321" fill="#f2cf94" stroke="#31264d" stroke-width="4"/>
+                  <polygon points="306,310 306,270 282,310" fill="#fff0d0" stroke="#31264d" stroke-width="4"/>
+                  <polygon points="309,273 341,310 309,310" fill="#ff8fa5" stroke="#31264d" stroke-width="4"/>
+                </g>
+                <!-- 第三部：两个人的屋顶 -->
+                <g class="film film-three">
+                  <rect x="145" y="150" width="250" height="270" fill="#202b54"/>
+                  <rect x="145" y="150" width="250" height="85" fill="#4d5588" opacity=".55"/>
+                  <rect x="327" y="208" width="40" height="15" fill="#fff0b4"/><rect x="319" y="223" width="56" height="28" fill="#fff0b4"/><rect x="327" y="251" width="40" height="15" fill="#fff0b4"/>
+                  <rect x="345" y="214" width="29" height="40" fill="#26325d"/>
+                  <g fill="#fff3c4"><rect x="170" y="200" width="5" height="5"/><rect x="198" y="226" width="4" height="4"/><rect x="235" y="188" width="6" height="6"/><rect x="278" y="218" width="5" height="5"/><rect x="302" y="188" width="4" height="4"/><rect x="340" y="270" width="5" height="5"/></g>
+                  <g fill="#192243">
+                    <rect x="145" y="295" width="42" height="95"/><rect x="191" y="272" width="48" height="118"/><rect x="243" y="306" width="38" height="84"/>
+                    <rect x="285" y="288" width="48" height="102"/><rect x="337" y="318" width="32" height="72"/><rect x="370" y="270" width="40" height="120"/>
+                  </g>
+                  <g fill="#ffd166">
+                    <rect x="163" y="308" width="7" height="9"/><rect x="205" y="287" width="7" height="9"/><rect x="222" y="319" width="7" height="9"/>
+                    <rect x="300" y="304" width="7" height="9"/><rect x="316" y="327" width="7" height="9"/><rect x="382" y="286" width="7" height="9"/><rect x="396" y="315" width="7" height="9"/>
+                  </g>
+                  <polygon points="145,349 395,349 395,378 145,445" fill="#111830"/>
+                  <polygon points="247,351 297,351 297,360 247,360" fill="#0d142c"/>
+                  <path d="M251 351v-13h8v13M283 351v-13h8v13" fill="#0d142c"/>
+                </g>
+              </g>
+              <polygon points="132.6,417.6 409,295.8 409,310 132.6,432" fill="#211b36" stroke="#31264d" stroke-width="7"/>
+              <rect class="rec-dot" x="148" y="414" width="8" height="8" fill="#ff6f91"/>
+              </g>
+              <text id="filmCaption" x="493" y="172" text-anchor="middle" transform="rotate(-25.2 493 172)" font-size="13" font-weight="800" fill="#ffe6a0" stroke="#31264d" stroke-width="3" paint-order="stroke" stroke-linejoin="miter">《日落之前》</text>
+            </g>
+          </svg>
+
+          <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+          <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite"><span id="speechText"></span></div>
+
+          <div class="stage-badges">
+            <div class="day-counter" title="从纪念日开始计算">
+              <span class="counter-heart" aria-hidden="true">♥</span>
+              <span>喜欢你的第 <strong id="daysCount">1</strong> 天</span>
+            </div>
+            <div class="stage-tools">
+              <button class="secret-chip" id="secretChip" type="button" aria-label="打开像素彩蛋收集册">
+                <span class="secret-gem" aria-hidden="true">◆</span>
+                <span>彩蛋 <b id="secretCount">0</b>/4</span>
+              </button>
+              <button class="stage-settings" id="settingsBtn" type="button" aria-label="打开小屋设置">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4H4ZM6 10h4v8H6ZM14 10h4v5h-4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><path d="M8 6V4h8v2M16 15v5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+                <span>布置小屋</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="window-cinema-btn" id="cinemaBtn" type="button" aria-pressed="false" title="电影之夜：放下或收起投影幕布">
+            <span class="window-cinema-icon" aria-hidden="true">▶</span>
+            <span class="window-cinema-copy">
+              <strong id="cinemaBtnLabel">电影之夜</strong>
+              <small>点我放幕布</small>
+            </span>
+          </button>
+
+          <div class="scene-caption" aria-live="polite">
+            <span class="caption-icon" id="sceneCaptionIcon" aria-hidden="true">◆</span>
+            <span><strong id="sceneMoodLabel">黄昏微醺</strong><small id="sceneMoodHint">夕阳刚好，想你的心情也是</small></span>
+          </div>
+
+          <button class="svg-hotspot-tip" id="hotspotTip" type="button"><span class="pulse-pixel"></span>轻点家具、嵌墙窗、白色仓鼠嘬嘬，或找找藏起来的彩蛋</button>
+
+          <div class="cinema-controls" id="cinemaControls" aria-hidden="true">
+            <button type="button" id="prevFilm" aria-label="上一部电影" title="上一部">◀</button>
+            <button type="button" id="nextFilm" aria-label="下一部电影" title="下一部">▶</button>
+            <button type="button" id="closeCinema" class="cinema-close" aria-label="收起幕布" title="收起幕布">×</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mobile-note" aria-label="像素小屋手记">
+        <div class="mobile-note-head">
+          <span class="mobile-note-kicker">PIXEL NOTE · 小屋手记</span>
+          <span>喜欢你的第 <strong id="mobileDaysCount">1</strong> 天</span>
+        </div>
+        <h2 id="mobileNoteTitle">今晚也要好好宠你</h2>
+        <p id="mobileNoteText">夕阳把像素小屋染成橘子汽水色。轻点房间里的任意角落，听它说一句只给你的话。</p>
+        <div class="mobile-note-tags">
+          <span id="mobileMoodTag">黄昏微醺</span>
+          <span id="mobileHamsterTag">嘬嘬 · 0 次呼噜</span>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="dock" aria-label="小屋互动">
+      <button class="dock-btn" id="lampBtn" type="button" data-action="lamp" aria-pressed="true">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10l2 6H5ZM11 16v5M7 21h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><path d="M12 7V4M6 5 4 3M18 5l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span>
+        <span class="dock-copy"><strong id="lampBtnLabel">关掉吊灯</strong><small>灯光</small></span>
+      </button>
+      <button class="dock-btn" id="recordBtn" type="button" data-action="record" aria-pressed="false">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM8 9h8v6H8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/><path d="M17 7v7l-3 2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span class="dock-copy"><strong id="recordBtnLabel">放张唱片</strong><small>音乐</small></span>
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="dock-btn" id="hamsterBtn" type="button" data-action="hamster">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3V5h4v3h3V5h4v3h1v9h-2v3H8v-3H6V8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><rect x="8" y="11" width="2" height="3" fill="currentColor"/><rect x="14" y="11" width="2" height="3" fill="currentColor"/><path d="M11 15h2v2h-2Z" fill="currentColor"/></svg></span>
+        <span class="dock-copy"><strong>逗逗嘬嘬</strong><small id="hamsterCountLabel">仓鼠 · 0 次</small></span>
+      </button>
+      <button class="dock-btn" id="galleryBtn" type="button" data-action="gallery">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="7" y="7" width="4" height="4" fill="currentColor"/><path d="M6 17h4l2-3 2 2 2-3 3 4Z" fill="currentColor"/></svg></span>
+        <span class="dock-copy"><strong>秘密相册</strong><small id="galleryCountLabel">3 张回忆</small></span>
+      </button>
+      <button class="dock-btn dock-btn-accent" id="wishBtn" type="button" data-action="wishes">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><path d="M9 9h6v2h-2v2h-2v-2H9Z" fill="currentColor"/></svg></span>
+        <span class="dock-copy"><strong>愿望清单</strong><small id="wishCountLabel">一起实现的事</small></span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal-root" id="modalRoot" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭弹窗"><span>×</span></button>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+</body>
+</html>
