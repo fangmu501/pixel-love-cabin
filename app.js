@@ -106,10 +106,34 @@
 
   function makeDefaultWishes() {
     return [
-      { id: "wish-seed-1", text: "一起去看一次海，把日落装进口袋里。", author: "her", color: "pink", done: false },
-      { id: "wish-seed-2", text: "每个周五都留一部电影，和两杯热可可。", author: "from", color: "green", done: false },
-      { id: "wish-seed-3", text: "把这间像素小屋，慢慢住成你喜欢的样子。", author: "from", color: "sunny", done: false }
+      {
+        id: "wish-seed-1",
+        text: "乖乖今天有没有自信一些呢",
+        author: "from",
+        authorName: "翟小狗",
+        color: "pink",
+        done: false
+      }
     ];
+  }
+
+  function normalizeWishList(sourceWishes, baseWishes) {
+    if (!Array.isArray(sourceWishes)) return baseWishes;
+    const filtered = sourceWishes
+      .filter((wish) => wish && !["wish-seed-2", "wish-seed-3"].includes(wish.id))
+      .map((wish) => {
+        if (wish.id !== "wish-seed-1") return wish;
+        return {
+          ...wish,
+          text: "乖乖今天有没有自信一些呢",
+          author: "from",
+          authorName: "翟小狗",
+          color: "pink",
+          done: false
+        };
+      });
+    if (sourceWishes.length > 0 && filtered.length === 0) return baseWishes;
+    return filtered;
   }
 
   function makeDefaultLovePages() {
@@ -171,7 +195,7 @@
       hamsterPets: Math.max(0, Number.parseInt(source.hamsterPets, 10) || 0),
       film: Number.isInteger(source.film) ? ((source.film % FILMS.length) + FILMS.length) % FILMS.length : 0,
       memories: Array.isArray(source.memories) ? source.memories : base.memories,
-      wishes: Array.isArray(source.wishes) ? source.wishes : base.wishes,
+      wishes: normalizeWishList(source.wishes, base.wishes),
       loveBook: Array.isArray(source.loveBook) && source.loveBook.length
         ? source.loveBook.slice(0, 8).map((page, index) => ({
             title: String(page?.title ?? base.loveBook[index]?.title ?? "未命名的一页").slice(0, 22),
@@ -1618,7 +1642,7 @@
     const total = state.wishes.length;
     const done = state.wishes.filter((wish) => wish.done).length;
     const notes = state.wishes.map((wish) => {
-      const authorName = wish.author === "her" ? state.names.her : state.names.from;
+      const authorName = wish.authorName || (wish.author === "her" ? state.names.her : state.names.from);
       const color = WISH_COLORS.includes(wish.color) ? wish.color : "sunny";
       return `
         <article class="sticky-note note-${escapeHTML(color)} ${wish.done ? "is-done" : ""}">
