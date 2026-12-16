@@ -1242,18 +1242,20 @@
       syncMusicUI();
       saveState();
       markInteracted();
-      spawnBurst(els.recordPlayer, {
-        count: 10,
-        symbols: ["♪", "♫", "♥", "◆"],
-        colors: ["#ff7f9e", "#ffd166", "#72d6b5", "#fff5df"],
-        range: 88
-      });
-      if (usingCustomRecording) {
-        showSpeech("唱针落下，你的专属录音开始转圈啦。", "record", 2600);
-        if (!options.silent) showToast(`正在播放你的录音 · ${customRecordingMeta?.name || "我的录音"}`);
-      } else {
-        showSpeech("唱针落下，8-bit 小夜曲开始转圈。", "record", 2500);
-        if (!options.silent) showToast("黑胶唱片开始转了 · 再点一次可以暂停");
+      if (!options.autoStart) {
+        spawnBurst(els.recordPlayer, {
+          count: 10,
+          symbols: ["♪", "♫", "♥", "◆"],
+          colors: ["#ff7f9e", "#ffd166", "#72d6b5", "#fff5df"],
+          range: 88
+        });
+        if (usingCustomRecording) {
+          showSpeech("唱针落下，你的专属录音开始转圈啦。", "record", 2600);
+          if (!options.silent) showToast(`正在播放你的录音 · ${customRecordingMeta?.name || "我的录音"}`);
+        } else {
+          showSpeech("唱针落下，8-bit 小夜曲开始转圈。", "record", 2500);
+          if (!options.silent) showToast("黑胶唱片开始转了 · 再点一次可以暂停");
+        }
       }
     } else {
       audio.stopMusic();
@@ -2474,6 +2476,8 @@
     updateIdentity();
     audio.ensure();
     audio.chime("heart");
+    // 进入小屋时唱片机自动开播；若已设置自定义录音，优先播放自定义录音。
+    toggleMusic(true, { silent: true, autoStart: true });
     els.welcome.classList.add("is-leaving");
     els.app.setAttribute("aria-hidden", "false");
     els.app.classList.add("is-entered");
@@ -2580,6 +2584,11 @@
           type: saved.type || saved.blob.type || ""
         };
         audio.setCustomRecording(saved.blob, customRecordingMeta.name);
+        if (state.musicPlaying) {
+          audio.stopMusic();
+          audio.startMusic();
+          syncMusicUI();
+        }
       }
     } catch (error) {
       // 当前浏览器无法使用 IndexedDB 时，自动回退到内置合成音乐。
