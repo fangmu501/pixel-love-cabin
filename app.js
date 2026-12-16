@@ -2012,7 +2012,7 @@
     `).join("");
 
     els.modalBody.innerHTML = `
-      ${modalHeader("EDITABLE LOVE BOOK", `写给${her}的像素情书`, "桌上的像素小书是一本有四页的情书。左右翻页，标题和正文都能直接修改，内容会自动保存在这台设备里。")}
+      ${modalHeader("EDITABLE LOVE BOOK", `写给${her}的像素情书`)}
       <div class="lovebook">
         <aside class="lovebook-side">
           <div class="lovebook-cover">
