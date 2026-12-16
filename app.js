@@ -133,7 +133,7 @@
     ];
   }
 
-  function makeDefaultState() {
+  function makeBuiltinState() {
     return {
       names: { her: "宝宝", from: "你的男孩" },
       anniversary: "2025-05-20",
@@ -153,6 +153,66 @@
     };
   }
 
+  function normalizeState(parsed, base) {
+    const source = parsed && typeof parsed === "object" ? parsed : {};
+    return {
+      ...base,
+      ...source,
+      names: {
+        her: sanitizeName(source?.names?.her, base.names.her),
+        from: sanitizeName(source?.names?.from, base.names.from)
+      },
+      anniversary: /^\d{4}-\d{2}-\d{2}$/.test(String(source.anniversary || ""))
+        ? source.anniversary
+        : base.anniversary,
+      mood: MOODS[source.mood] ? source.mood : base.mood,
+      lampOn: typeof source.lampOn === "boolean" ? source.lampOn : base.lampOn,
+      sound: source.sound !== false,
+      hamsterPets: Math.max(0, Number.parseInt(source.hamsterPets, 10) || 0),
+      film: Number.isInteger(source.film) ? ((source.film % FILMS.length) + FILMS.length) % FILMS.length : 0,
+      memories: Array.isArray(source.memories) ? source.memories : base.memories,
+      wishes: Array.isArray(source.wishes) ? source.wishes : base.wishes,
+      loveBook: Array.isArray(source.loveBook) && source.loveBook.length
+        ? source.loveBook.slice(0, 8).map((page, index) => ({
+            title: String(page?.title ?? base.loveBook[index]?.title ?? "未命名的一页").slice(0, 22),
+            content: String(page?.content ?? base.loveBook[index]?.content ?? "").slice(0, 600)
+          }))
+        : base.loveBook,
+      wallPhotos: Array.isArray(source.wallPhotos)
+        ? [0, 1, 2].map((index) => {
+            const photo = source.wallPhotos[index];
+            if (!photo || typeof photo !== "object") return null;
+            const image = typeof photo.image === "string" && photo.image.startsWith("data:image/")
+              ? photo.image
+              : "";
+            const title = String(photo.title || "").replace(/[<>]/g, "").trim().slice(0, 24);
+            const date = /^\d{4}-\d{2}-\d{2}$/.test(String(photo.date || "")) ? photo.date : "";
+            if (!image && !title && !date) return null;
+            return {
+              image,
+              title: title || BUILTIN_MEMORIES[index]?.title || `最美的瞬间 ${index + 1}`,
+              date
+            };
+          })
+        : [null, null, null],
+      secrets: Object.fromEntries(SECRET_ORDER.map((id) => [id, Boolean(source?.secrets?.[id])])),
+      interacted: Boolean(source.interacted),
+      cinema: false,
+      musicPlaying: false
+    };
+  }
+
+  function makeDefaultState() {
+    const base = makeBuiltinState();
+    const seed = window.CABIN_SEED_STATE;
+    if (!seed || typeof seed !== "object") return base;
+    try {
+      return normalizeState(JSON.parse(JSON.stringify(seed)), base);
+    } catch (error) {
+      return base;
+    }
+  }
+
   function sanitizeName(value, fallback) {
     const cleaned = String(value || "").replace(/[<>]/g, "").trim().slice(0, 8);
     return cleaned || fallback;
@@ -168,57 +228,18 @@
     }[char]));
   }
 
+  let seedBoot = false;
+
   function loadState() {
     const base = makeDefaultState();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return base;
+      if (!raw) {
+        seedBoot = Boolean(window.CABIN_SEED_STATE);
+        return base;
+      }
       const parsed = JSON.parse(raw);
-      return {
-        ...base,
-        ...parsed,
-        names: {
-          her: sanitizeName(parsed?.names?.her, base.names.her),
-          from: sanitizeName(parsed?.names?.from, base.names.from)
-        },
-        anniversary: /^\d{4}-\d{2}-\d{2}$/.test(String(parsed.anniversary || ""))
-          ? parsed.anniversary
-          : base.anniversary,
-        mood: MOODS[parsed.mood] ? parsed.mood : base.mood,
-        lampOn: typeof parsed.lampOn === "boolean" ? parsed.lampOn : base.lampOn,
-        sound: parsed.sound !== false,
-        hamsterPets: Math.max(0, Number.parseInt(parsed.hamsterPets, 10) || 0),
-        film: Number.isInteger(parsed.film) ? ((parsed.film % FILMS.length) + FILMS.length) % FILMS.length : 0,
-        memories: Array.isArray(parsed.memories) ? parsed.memories : [],
-        wishes: Array.isArray(parsed.wishes) ? parsed.wishes : base.wishes,
-        loveBook: Array.isArray(parsed.loveBook) && parsed.loveBook.length
-          ? parsed.loveBook.slice(0, 8).map((page, index) => ({
-              title: String(page?.title ?? base.loveBook[index]?.title ?? "未命名的一页").slice(0, 22),
-              content: String(page?.content ?? base.loveBook[index]?.content ?? "").slice(0, 600)
-            }))
-          : base.loveBook,
-        wallPhotos: Array.isArray(parsed.wallPhotos)
-          ? [0, 1, 2].map((index) => {
-              const photo = parsed.wallPhotos[index];
-              if (!photo || typeof photo !== "object") return null;
-              const image = typeof photo.image === "string" && photo.image.startsWith("data:image/")
-                ? photo.image
-                : "";
-              const title = String(photo.title || "").replace(/[<>]/g, "").trim().slice(0, 24);
-              const date = /^\d{4}-\d{2}-\d{2}$/.test(String(photo.date || "")) ? photo.date : "";
-              if (!image && !title && !date) return null;
-              return {
-                image,
-                title: title || BUILTIN_MEMORIES[index]?.title || `最美的瞬间 ${index + 1}`,
-                date
-              };
-            })
-          : [null, null, null],
-        secrets: Object.fromEntries(SECRET_ORDER.map((id) => [id, Boolean(parsed?.secrets?.[id])])),
-        interacted: Boolean(parsed.interacted),
-        cinema: false,
-        musicPlaying: false
-      };
+      return normalizeState(parsed, base);
     } catch (error) {
       return base;
     }
@@ -226,23 +247,27 @@
 
   let state = loadState();
 
+  function snapshotState() {
+    return {
+      names: state.names,
+      anniversary: state.anniversary,
+      mood: state.mood,
+      lampOn: Boolean(state.lampOn),
+      sound: state.sound !== false,
+      hamsterPets: state.hamsterPets,
+      film: state.film,
+      memories: state.memories,
+      wishes: state.wishes,
+      loveBook: state.loveBook,
+      wallPhotos: state.wallPhotos,
+      secrets: state.secrets,
+      interacted: Boolean(state.interacted)
+    };
+  }
+
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        names: state.names,
-        anniversary: state.anniversary,
-        mood: state.mood,
-        lampOn: Boolean(state.lampOn),
-        sound: state.sound !== false,
-        hamsterPets: state.hamsterPets,
-        film: state.film,
-        memories: state.memories,
-        wishes: state.wishes,
-        loveBook: state.loveBook,
-        wallPhotos: state.wallPhotos,
-        secrets: state.secrets,
-        interacted: Boolean(state.interacted)
-      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotState()));
       return true;
     } catch (error) {
       return false;
@@ -576,6 +601,7 @@
   const AUDIO_DB_NAME = "girl-pixel-cabin-media";
   const AUDIO_STORE_NAME = "recordings";
   const CUSTOM_RECORDING_KEY = "record-player-music";
+  const METEOR_MUSIC_KEY = "meteor-wish-music";
   let customRecordingMeta = null;
 
   function openMediaDB() {
@@ -596,17 +622,17 @@
     });
   }
 
-  async function saveCustomRecording(file) {
+  async function putMediaRecord(key, file) {
     const db = await openMediaDB();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(AUDIO_STORE_NAME, "readwrite");
       transaction.objectStore(AUDIO_STORE_NAME).put({
         blob: file,
-        name: file.name,
-        type: file.type,
+        name: file.name || "自定义音乐",
+        type: file.type || file.blob?.type || "application/octet-stream",
         size: file.size,
         updatedAt: Date.now()
-      }, CUSTOM_RECORDING_KEY);
+      }, key);
       transaction.oncomplete = () => {
         db.close();
         resolve();
@@ -622,11 +648,11 @@
     });
   }
 
-  async function loadCustomRecording() {
+  async function getMediaRecord(key) {
     const db = await openMediaDB();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(AUDIO_STORE_NAME, "readonly");
-      const request = transaction.objectStore(AUDIO_STORE_NAME).get(CUSTOM_RECORDING_KEY);
+      const request = transaction.objectStore(AUDIO_STORE_NAME).get(key);
       request.onsuccess = () => {
         db.close();
         resolve(request.result || null);
@@ -638,11 +664,11 @@
     });
   }
 
-  async function removeCustomRecording() {
+  async function deleteMediaRecord(key) {
     const db = await openMediaDB();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction(AUDIO_STORE_NAME, "readwrite");
-      transaction.objectStore(AUDIO_STORE_NAME).delete(CUSTOM_RECORDING_KEY);
+      transaction.objectStore(AUDIO_STORE_NAME).delete(key);
       transaction.oncomplete = () => {
         db.close();
         resolve();
@@ -652,6 +678,18 @@
         reject(transaction.error || new Error("indexeddb-delete-failed"));
       };
     });
+  }
+
+  function saveCustomRecording(file) {
+    return putMediaRecord(CUSTOM_RECORDING_KEY, file);
+  }
+
+  function loadCustomRecording() {
+    return getMediaRecord(CUSTOM_RECORDING_KEY);
+  }
+
+  function removeCustomRecording() {
+    return deleteMediaRecord(CUSTOM_RECORDING_KEY);
   }
 
   function formatFileSize(bytes) {
@@ -664,6 +702,167 @@
     return customRecordingMeta
       ? `当前：${customRecordingMeta.name} · ${formatFileSize(customRecordingMeta.size)}`
       : "当前：内置 8-bit 小夜曲";
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        const comma = result.indexOf(",");
+        resolve(comma >= 0 ? result.slice(comma + 1) : result);
+      };
+      reader.onerror = () => reject(reader.error || new Error("blob-read-failed"));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function base64ToBlob(base64, type) {
+    const binary = window.atob(String(base64 || ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return new Blob([bytes], { type: type || "application/octet-stream" });
+  }
+
+  function downloadTextFile(filename, text, mime = "application/json;charset=utf-8") {
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+  }
+
+  function backupFileStamp() {
+    const now = new Date();
+    const part = (value) => String(value).padStart(2, "0");
+    return `${now.getFullYear()}${part(now.getMonth() + 1)}${part(now.getDate())}-${part(now.getHours())}${part(now.getMinutes())}`;
+  }
+
+  async function serializeMediaRecord(key) {
+    try {
+      const record = await getMediaRecord(key);
+      if (!record?.blob) return null;
+      return {
+        name: record.name || "自定义音乐",
+        type: record.type || record.blob.type || "application/octet-stream",
+        size: record.size || record.blob.size || 0,
+        data: await blobToBase64(record.blob)
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  async function restoreMediaRecord(key, item) {
+    if (!item || typeof item.data !== "string" || !item.data) {
+      await deleteMediaRecord(key).catch(() => {});
+      return null;
+    }
+    const type = String(item.type || "audio/mpeg");
+    const name = String(item.name || "自定义音乐");
+    const blob = base64ToBlob(item.data, type);
+    const file = new File([blob], name, { type });
+    await putMediaRecord(key, file);
+    return file;
+  }
+
+  async function exportCabinBackup() {
+    const media = {};
+    const [recordPlayerMusic, meteorMusic] = await Promise.all([
+      serializeMediaRecord(CUSTOM_RECORDING_KEY),
+      serializeMediaRecord(METEOR_MUSIC_KEY)
+    ]);
+    if (recordPlayerMusic) media.recordPlayerMusic = recordPlayerMusic;
+    if (meteorMusic) media.meteorMusic = meteorMusic;
+    const payload = {
+      format: "pixel-love-cabin-backup",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      state: snapshotState(),
+      media
+    };
+    const text = JSON.stringify(payload, null, 2);
+    downloadTextFile(`像素小屋备份-${backupFileStamp()}.json`, text);
+    return {
+      bytes: new Blob([text]).size,
+      musicCount: Number(Boolean(recordPlayerMusic)) + Number(Boolean(meteorMusic))
+    };
+  }
+
+  async function applyBackupPayload(backup) {
+    if (!backup || backup.format !== "pixel-love-cabin-backup" || !backup.state || typeof backup.state !== "object") {
+      throw new Error("invalid-backup");
+    }
+    const normalized = normalizeState(backup.state, makeDefaultState());
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    } catch (error) {
+      throw new Error("storage-full");
+    }
+    if (state.musicPlaying) audio.stopMusic();
+    state = normalized;
+    state.cinema = false;
+    state.musicPlaying = false;
+
+    const media = backup.media && typeof backup.media === "object" ? backup.media : {};
+    const recordFile = await restoreMediaRecord(CUSTOM_RECORDING_KEY, media.recordPlayerMusic);
+    if (recordFile) {
+      customRecordingMeta = { name: recordFile.name, size: recordFile.size, type: recordFile.type };
+      audio.setCustomRecording(recordFile, recordFile.name);
+    } else {
+      customRecordingMeta = null;
+      audio.clearCustomRecording();
+    }
+    await restoreMediaRecord(METEOR_MUSIC_KEY, media.meteorMusic);
+    saveState();
+    syncEverything();
+    updateCounts();
+    return {
+      wishes: state.wishes.length,
+      lovePages: state.loveBook.length,
+      photos: state.wallPhotos.filter((photo) => photo?.image).length,
+      musicCount: Number(Boolean(recordFile)) + Number(Boolean(media.meteorMusic?.data))
+    };
+  }
+
+  async function generateShareDefaults() {
+    const seed = snapshotState();
+    seed.interacted = true;
+    const json = JSON.stringify(seed, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+    const media = {};
+    const [recordPlayerMusic, meteorMusic] = await Promise.all([
+      serializeMediaRecord(CUSTOM_RECORDING_KEY),
+      serializeMediaRecord(METEOR_MUSIC_KEY)
+    ]);
+    if (recordPlayerMusic) media.recordPlayerMusic = recordPlayerMusic;
+    if (meteorMusic) media.meteorMusic = meteorMusic;
+    const mediaJson = JSON.stringify(Object.keys(media).length ? media : null, null, 2)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+    const source = [
+      "/*",
+      " * 像素小屋分享默认记录。",
+      " * 新访客第一次打开时会看到这套内容；访客自己的修改仍保存在其本机。",
+      " */",
+      `window.CABIN_SEED_STATE = ${json};`,
+      `window.CABIN_SEED_MEDIA = ${mediaJson};`,
+      ""
+    ].join("\n");
+    downloadTextFile("site-defaults.js", source, "text/javascript;charset=utf-8");
+    return {
+      bytes: new Blob([source]).size,
+      musicCount: Number(Boolean(recordPlayerMusic)) + Number(Boolean(meteorMusic))
+    };
   }
 
   /* =========================================================
@@ -1541,6 +1740,23 @@
           </div>
           <p class="recording-tip">支持 MP3、WAV、M4A、OGG 等浏览器能播放的音频，建议不超过 30MB。录音只保存在本机的 IndexedDB 中，不会上传，也不占用小屋文字存档。</p>
         </section>
+        <section class="backup-panel" aria-label="记录备份与分享默认">
+          <div class="backup-info">
+            <span class="backup-icon" aria-hidden="true">⇄</span>
+            <span>
+              <strong>备份与迁移记录</strong>
+              <small>当前有 ${state.wishes.length} 个愿望、${state.loveBook.length} 页情书、${state.wallPhotos.filter((photo) => photo?.image).length} 张照片墙图片</small>
+            </span>
+          </div>
+          <div class="backup-actions">
+            <button class="backup-export-btn" id="exportBackupBtn" type="button">导出备份文件</button>
+            <input id="backupFileInput" type="file" accept="application/json,.json" hidden>
+            <button class="backup-import-btn" id="importBackupBtn" type="button">导入备份恢复</button>
+            <button class="backup-seed-btn" id="createShareSeedBtn" type="button">生成分享默认</button>
+          </div>
+          <p class="backup-tip">换到新网址时：先在旧网址导出备份，再到新网址导入。恢复好你固定的内容后点击“生成分享默认”，让所有人第一次打开就看到这一版；对方自己的修改仍只保存在对方本机。</p>
+          <p class="backup-status" id="backupStatus" role="status" aria-live="polite"></p>
+        </section>
         <p class="settings-tip">所有内容只记录在当前浏览器里，不会上传到服务器。清除浏览器站点数据后，像素小屋会恢复成最初的样子。</p>
         <div class="settings-actions">
           <button class="danger-btn" id="resetCabin" type="button">恢复初始小屋</button>
@@ -1568,7 +1784,7 @@
     });
     $("#cancelSettings", form).addEventListener("click", () => closeModal({ silent: true }));
     $("#resetCabin", form).addEventListener("click", () => {
-      if (!window.confirm("要恢复成初始小屋吗？昵称、纪念日、愿望便签、自定义回忆和自定义录音都会被清空。")) return;
+      if (!window.confirm("要恢复成初始小屋吗？昵称、纪念日、愿望便签、自定义回忆、唱片录音和流星配乐都会被清空。")) return;
       resetCabin();
     });
 
@@ -1631,6 +1847,84 @@
       audio.chime("paper");
       showToast("唱片机已恢复内置 8-bit 小夜曲");
     });
+
+    const backupStatus = $("#backupStatus", form);
+    const exportBackupBtn = $("#exportBackupBtn", form);
+    const importBackupBtn = $("#importBackupBtn", form);
+    const backupFileInput = $("#backupFileInput", form);
+    const createShareSeedBtn = $("#createShareSeedBtn", form);
+    const setBackupStatus = (message, isError = false) => {
+      if (!backupStatus) return;
+      backupStatus.textContent = message;
+      backupStatus.classList.toggle("is-error", Boolean(isError));
+    };
+
+    exportBackupBtn.addEventListener("click", async () => {
+      exportBackupBtn.disabled = true;
+      setBackupStatus("正在整理记录和音乐，请稍等…");
+      try {
+        const result = await exportCabinBackup();
+        const sizeText = formatFileSize(result.bytes);
+        setBackupStatus(`备份已导出（${sizeText}，包含 ${result.musicCount} 首自定义音乐）。`);
+        showToast("备份文件已导出，可以带去新网址恢复");
+        audio.chime("heart");
+      } catch (error) {
+        setBackupStatus("导出失败，请检查浏览器是否允许下载文件后重试。", true);
+      } finally {
+        exportBackupBtn.disabled = false;
+      }
+    });
+
+    importBackupBtn.addEventListener("click", () => backupFileInput.click());
+    backupFileInput.addEventListener("change", async () => {
+      const file = backupFileInput.files?.[0];
+      if (!file) return;
+      if (file.size > 80 * 1024 * 1024) {
+        setBackupStatus("备份文件超过 80MB，暂时无法导入。", true);
+        backupFileInput.value = "";
+        return;
+      }
+      setBackupStatus("正在读取并恢复备份…");
+      try {
+        const backup = JSON.parse(await file.text());
+        if (!backup || backup.format !== "pixel-love-cabin-backup" || !backup.state) {
+          throw new Error("invalid-backup");
+        }
+        if (!window.confirm("导入后会覆盖当前网址里的愿望、情书、照片墙和自定义音乐，确定恢复这份备份吗？")) {
+          setBackupStatus("已取消导入，当前记录没有变化。");
+          backupFileInput.value = "";
+          return;
+        }
+        const result = await applyBackupPayload(backup);
+        closeModal({ silent: true });
+        audio.chime("heart");
+        showToast(`备份恢复完成：${result.wishes} 个愿望、${result.lovePages} 页情书、${result.photos} 张照片、${result.musicCount} 首音乐`, 4200);
+      } catch (error) {
+        setBackupStatus(
+          error.message === "storage-full"
+            ? "本地空间不足，备份里的照片太多，暂时无法恢复。"
+            : "这个文件不是有效的小屋备份，或内容已损坏。",
+          true
+        );
+      } finally {
+        backupFileInput.value = "";
+      }
+    });
+
+    createShareSeedBtn.addEventListener("click", async () => {
+      createShareSeedBtn.disabled = true;
+      setBackupStatus("正在整理固定记录和自定义音乐…");
+      try {
+        const result = await generateShareDefaults();
+        setBackupStatus(`已生成 site-defaults.js（${formatFileSize(result.bytes)}，含 ${result.musicCount} 首音乐）。把它更新到网站后，新访客第一次打开就会使用你现在固定的内容。`);
+        showToast("分享默认文件已生成：site-defaults.js", 3600);
+        audio.chime("heart");
+      } catch (error) {
+        setBackupStatus("生成分享默认文件失败，请稍后再试。", true);
+      } finally {
+        createShareSeedBtn.disabled = false;
+      }
+    });
   }
 
   function resetCabin() {
@@ -1638,6 +1932,7 @@
     audio.clearCustomRecording();
     customRecordingMeta = null;
     removeCustomRecording().catch(() => {});
+    deleteMediaRecord(METEOR_MUSIC_KEY).catch(() => {});
     window.clearTimeout(speechTimer);
     els.speechBubble?.classList.remove("is-visible");
     els.fxLayer?.replaceChildren();
@@ -2271,12 +2566,23 @@
     }
   }
 
+  async function applySeedMedia() {
+    if (!seedBoot || !window.CABIN_SEED_MEDIA || typeof window.CABIN_SEED_MEDIA !== "object") return;
+    const media = window.CABIN_SEED_MEDIA;
+    if (media.recordPlayerMusic?.data) {
+      await restoreMediaRecord(CUSTOM_RECORDING_KEY, media.recordPlayerMusic);
+    }
+    if (media.meteorMusic?.data) {
+      await restoreMediaRecord(METEOR_MUSIC_KEY, media.meteorMusic);
+    }
+  }
+
   function init() {
     syncEverything();
     syncWelcomeNote();
     syncSvgFraming();
     attachEvents();
-    initCustomRecording().catch(() => {});
+    applySeedMedia().catch(() => {}).then(() => initCustomRecording().catch(() => {}));
     updateClock();
     window.setInterval(updateClock, 15000);
     window.setInterval(() => {
