@@ -253,8 +253,6 @@
     }[char]));
   }
 
-  let seedBoot = false;
-
   function hashText(value) {
     let hash = 2166136261;
     for (let index = 0; index < value.length; index += 1) {
@@ -307,7 +305,6 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        seedBoot = Boolean(seedVersion);
         if (seedVersion) {
           try {
             localStorage.setItem(SEED_VERSION_KEY, seedVersion);
@@ -323,7 +320,6 @@
         const builtin = makeBuiltinState();
         if (!hasVisitorPersonalContent(parsed, builtin)) {
           const seeded = normalizeState(JSON.parse(JSON.stringify(window.CABIN_SEED_STATE)), builtin);
-          seedBoot = true;
           try {
             localStorage.setItem(SEED_VERSION_KEY, seedVersion);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
@@ -2670,15 +2666,24 @@
     }
   }
 
+  async function ensureSeedMediaRecord(key, item) {
+    if (!item || typeof item.data !== "string" || !item.data) return;
+    try {
+      const existing = await getMediaRecord(key);
+      if (existing?.blob && typeof existing.blob.size === "number") return;
+    } catch (error) {
+      // 本机记录不存在或不可读取时，继续补回固定媒体。
+    }
+    await restoreMediaRecord(key, item);
+  }
+
   async function applySeedMedia() {
-    if (!seedBoot || !window.CABIN_SEED_MEDIA || typeof window.CABIN_SEED_MEDIA !== "object") return;
+    if (!window.CABIN_SEED_MEDIA || typeof window.CABIN_SEED_MEDIA !== "object") return;
     const media = window.CABIN_SEED_MEDIA;
-    if (media.recordPlayerMusic?.data) {
-      await restoreMediaRecord(CUSTOM_RECORDING_KEY, media.recordPlayerMusic);
-    }
-    if (media.meteorMusic?.data) {
-      await restoreMediaRecord(METEOR_MUSIC_KEY, media.meteorMusic);
-    }
+    await Promise.all([
+      ensureSeedMediaRecord(CUSTOM_RECORDING_KEY, media.recordPlayerMusic).catch(() => {}),
+      ensureSeedMediaRecord(METEOR_MUSIC_KEY, media.meteorMusic).catch(() => {})
+    ]);
   }
 
   function init() {
