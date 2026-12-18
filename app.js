@@ -855,13 +855,20 @@
   }
 
   async function restoreMediaRecord(key, item) {
-    if (!item || typeof item.data !== "string" || !item.data) {
+    if (!item || (!item.data && !item.url)) {
       await deleteMediaRecord(key).catch(() => {});
       return null;
     }
-    const type = String(item.type || "audio/mpeg");
+    let blob;
+    if (typeof item.data === "string" && item.data) {
+      blob = base64ToBlob(item.data, String(item.type || "audio/mpeg"));
+    } else {
+      const response = await fetch(String(item.url), { cache: "force-cache" });
+      if (!response.ok) throw new Error("seed-media-fetch-failed");
+      blob = await response.blob();
+    }
+    const type = String(item.type || blob.type || "audio/mpeg");
     const name = String(item.name || "自定义音乐");
-    const blob = base64ToBlob(item.data, type);
     const file = new File([blob], name, { type });
     await putMediaRecord(key, file);
     return file;
@@ -2667,7 +2674,7 @@
   }
 
   async function ensureSeedMediaRecord(key, item) {
-    if (!item || typeof item.data !== "string" || !item.data) return;
+    if (!item || (!item.data && !item.url)) return;
     try {
       const existing = await getMediaRecord(key);
       if (existing?.blob && typeof existing.blob.size === "number") return;
